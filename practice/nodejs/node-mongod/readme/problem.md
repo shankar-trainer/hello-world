@@ -1,6 +1,7 @@
 let MongoClient = require('mongodb').MongoClient; let url = "mongodb://localhost:27017/mydb"; MongoClient.connect(url, function(err, db) { if (err) throw err; console.log("Database created!"); db.close(); }); 
 
-Your code does not work because modern versions of the MongoDB Node.js Driver have deprecated callback functions in MongoClient.connect,
+Your code does not work because modern versions of the MongoDB
+Node.js Driver have deprecated callback functions in MongoClient.connect,
  and require an async/await syntax or a modern client instance. 
 
 Additionally, the local MongoDB service might not be running on your machine.

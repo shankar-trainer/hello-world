@@ -85,7 +85,7 @@ Key Differences When Moving to the Cloud
 • Authentication: Local requests require no keys, but cloud endpoints strictly require a valid OLLAMA_API_KEY passed as a bearer token.
 • Model Naming: Cloud-hosted models use a specific suffix syntax (e.g., qwen3-coder:480b-cloud, deepseek-v3.1:671b-cloud).
 • Stateless Actions: You cannot perform server management commands like creating or deleting custom models programmatically via the cloud endpoints.
-If you would like to expand this implementation, let me know:
+	If you would like to expand this implementation, let me know:
 • Which specific cloud model you intend to target?
 • Whether you need to enable advanced features like streaming responses or structured JSON outputs?
 • If you are integrating this into a specific framework like LangChain or Pydantic AI?

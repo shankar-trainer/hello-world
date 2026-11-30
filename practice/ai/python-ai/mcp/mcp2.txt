@@ -1,0 +1,116 @@
+Great! Now we've found the actual root cause.
+
+You're using MCP SDK version 2.x, not version 1.x.
+
+FastMCP has been renamed to MCPServer.
+
+The import from mcp.server.fastmcp import FastMCP is no longer supported.
+
+Your original choice of MCPServer was correct.
+
+My earlier recommendation to switch to FastMCP was incorrect for your installed SDK version. Sorry about that.
+
+Let's keep MCP 2.x and use its API.
+
+1. Correct server.py for MCP 2.x
+Your original server code is correct for the high-level MCP 2.x API:
+
+
+python
+
+from mcp.server.mcpserver import MCPServer
+
+mcp = MCPServer("My First MCP Server")
+
+@mcp.tool()
+def add(a: int, b: int) -> int:
+    """Add two numbers."""
+    return a + b
+
+@mcp.tool()
+def greet(name: str) -> str:
+    """Greet a person."""
+    return f"Hello, {name}!"
+
+if __name__ == "__main__":
+    mcp.run(transport="stdio")
+The MCPServer decorator API and stdio transport are supported in v2. 
+
+MCP Python SDK
++1
+
+2. Correct client1.py
+Your client should use the Windows path, not the Linux path.
+
+
+python
+
+import asyncio
+import sys
+
+from mcp import ClientSession, StdioServerParameters
+from mcp.client.stdio import stdio_client
+
+server_params = StdioServerParameters(
+    command=sys.executable,
+    args=[
+        r"F:\ishaan\2026\ai\python-ai\mcp\server.py"
+    ],
+)
+
+async def main():
+    async with stdio_client(server_params) as (read, write):
+        async with ClientSession(read, write) as session:
+
+            await session.initialize()
+
+            print("Connected to MCP Server!")
+
+            tools = await session.list_tools()
+
+            print("\nAvailable Tools:")
+            for tool in tools.tools:
+                print(f"- {tool.name}: {tool.description}")
+
+            result = await session.call_tool(
+                "add",
+                arguments={"a": 10, "b": 20}
+            )
+            print("\nAdd Tool Result:")
+            print(result.content)
+
+            result = await session.call_tool(
+                "greet",
+                arguments={"name": "Rahul"}
+            )
+            print("\nGreet Tool Result:")
+            print(result.content)
+
+if __name__ == "__main__":
+    asyncio.run(main())
+3. Run the application
+
+cmd
+python client1.py
+Expected output:
+
+
+text
+Connected to MCP Server!
+
+Available Tools:
+- add: Add two numbers.
+- greet: Greet a person.
+
+Add Tool Result:
+[TextContent(type='text', text='30')]
+
+Greet Tool Result:
+[TextContent(type='text', text='Hello, Rahul!')]
+4. Important: MCP 2.x migration guide
+Official documentation:
+
+MCP Python SDK – Migration Guide v1 to v2 
+My recommendation: Stay on MCP 2.x rather than downgrading. Your existing MCPServer approach is appropriate; the remaining issue should be diagnosed using the corrected Windows client path and server startup output.
+
+

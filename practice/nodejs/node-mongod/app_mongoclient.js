@@ -1,18 +1,4 @@
-// let mongo = require('mongodb'); 
-
-// let MongoClient = require('mongodb').MongoClient;
-// let url = "mongodb://localhost:27017/mydb";
-
-// MongoClient.connect(url, function(err, db) {
-//   if (err) throw err;
-//   console.log("Database created!");
-//   db.close();
-// });
-// above old not work 
-// npm i mongod
-
 const { MongoClient } = require('mongodb');
-
 const url = "mongodb://localhost:27017";
 const client = new MongoClient(url);
 
@@ -54,3 +40,16 @@ users
 mydb> db.testCollection.find()
 
 */
+
+// let mongo = require('mongodb');
+
+// let MongoClient = require('mongodb').MongoClient;
+// let url = "mongodb://localhost:27017/mydb";
+
+// MongoClient.connect(url, function(err, db) {
+//   if (err) throw err;
+//   console.log("Database created!");
+//   db.close();
+// });
+// above old not work
+// npm i mongod
