@@ -1,3 +1,6 @@
+
+
+
 Retrieval-Augmented Generation (RAG) bridges the gap between a Large Language Model's pre-trained knowledge and your private or specific data. Instead of training or fine-tuning an LLM, RAG fetches relevant snippets from your documents and injects them directly into the prompt as context.
 
 How RAG Works in 4 Steps

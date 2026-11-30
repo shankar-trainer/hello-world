@@ -1,0 +1,100 @@
+Yes\! Python has ways to automatically install dependencies used in your program by detecting its `import` statements.
+
+However, Python does not automatically install missing packages when you run a script. You can automate this with a few approaches.
+
+## 1. Automatically install missing packages using imports
+
+You can use this code at the beginning of your Python program:
+
+python
+
+```python
+import subprocess
+import sys
+import importlib
+
+def install_dependencies():
+    packages = {
+        "numpy": "numpy",
+        "pandas": "pandas",
+        "cv2": "opencv-python",
+        "PIL": "Pillow",
+        "sklearn": "scikit-learn",
+        "torch": "torch"
+    }
+
+    for module, package in packages.items():
+        try:
+            importlib.import_module(module)
+        except ImportError:
+            print(f"Installing {package}...")
+            subprocess.check_call([
+                sys.executable, "-m", "pip", "install", package
+            ])
+
+install_dependencies()
+```
+
+This checks whether the listed modules are installed and installs missing packages.
+
+## 2. Automatically detect imports from your Python files
+
+If you want to detect dependencies without manually listing them, use:
+
+pipreqs
+
+bash
+
+```bash
+pip install pipreqs
+```
+
+Run it in your project directory:
+
+bash
+
+```bash
+pipreqs . --force
+```
+
+It automatically scans your Python files for imports and generates a `requirements.txt`.
+
+Then install everything:
+
+bash
+
+```bash
+pip install -r requirements.txt
+```
+
+## 3. Best approach for an AI Python project
+
+I recommend this workflow:
+
+1. Scan your project
+   bash
+   ```bash
+   pipreqs . --force
+   ```
+2. Generate requirements.txt
+   Contains detected project dependencies.
+3. Install dependencies
+   bash
+   ```bash
+   pip install -r requirements.txt
+   ```
+4. Run your AI program
+   bash
+   ```bash
+   python main.py
+   ```
+
+## One important question
+
+Which functionality do you want?
+
+1. Automatic installation at runtime: When someone runs your Python AI program, it detects missing imports and installs dependencies automatically.
+2. Automatic project scanning: Scan all `.py` files, detect imports, and install all required packages.
+3. Full automation: One command runs your AI project, detects dependencies, installs missing packages, and starts the program.
+
+I can help you implement option 3 so you don't have to manually manage dependencies.

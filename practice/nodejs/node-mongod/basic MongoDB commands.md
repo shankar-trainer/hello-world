@@ -1,6 +1,14 @@
 C:\Users\shank>\mongodb-win32-x86_64-windows-8.0.12\bin\mongod.exe --dbpath="C:\data\db"
 
 C:\Users\shank>\mongosh-2.5.6-win32-x64\bin\mongosh.exe
+---
+window 10 -- supports mongodb6 ed
+start "" "c:\\mongodb-win32-x86_64-windows-6.0.30\bin\mongod.exe" --dbpath="C:\data\db"
+
+timeout /t 10
+
+
+"c:\mongosh-2.10.0-win32-x64\bin\mongosh.exe"
 
 
 Here are the basic MongoDB commands to connect, create a database, create a collection, insert data, and find data using `mongosh`.
@@ -32,6 +40,7 @@ db.users.insertOne({
   email: "john@gmail.com",
   age: 25
 })
+
 Insert multiple documents:
 db.users.insertMany([
   {

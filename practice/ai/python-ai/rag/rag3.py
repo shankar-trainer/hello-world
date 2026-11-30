@@ -3,6 +3,9 @@ import numpy as np
 import ollama
 
 from sentence_transformers import SentenceTransformer
+# pip install faiss-cpu
+# pip install sentence_transformers
+
 
 # 1. Documents
 docs = [

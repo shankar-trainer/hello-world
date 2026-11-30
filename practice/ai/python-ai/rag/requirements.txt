@@ -1,0 +1,10 @@
+chromadb==1.5.9
+faiss==1.5.3
+langchain_chroma==1.2.0
+langchain_classic==1.1.0
+langchain_core==1.8.5
+langchain_ollama==1.2.0
+langchain_text_splitters==1.2.0
+numpy==2.5.5
+ollama==0.6.3
+sentence_transformers==6.3.0

@@ -10,6 +10,7 @@
   "license": "ISC",
   "dependencies": {
     "axiodb": "^28.54.14",
+    "express": "^5.3.0",
     "fs": "^0.0.1-security",
     "http": "^0.0.1-security",
     "lowdb": "^7.0.1",

@@ -1,0 +1,61 @@
+The easiest and fastest way to generate an Express application skeleton is by using the official Express Generator CLI tool (express-generator).
+Here is a complete step-by-step example of how to install it, generate a project structure, and run it.
+------------------------------
+## 1. Generating a Project with the Express CLI
+You do not need to install the CLI tool permanently. You can execute it directly using npx (which comes pre-installed with Node.js).
+Open your terminal and run the following command to generate a new application named my-express-app using the EJS template engine:
+
+npx express-generator --view=ejs my-express-app
+
+## Other Useful CLI Flags:
+
+* --view=pug (Uses Pug/Jade template engine)
+* --git (Adds a .gitignore file automatically)
+* --no-view (Generates a clean API skeleton without a frontend view engine)
+
+------------------------------
+## 2. Navigating and Running the Project
+After running the generator command, follow the instructions printed in your terminal to install the dependencies and start your server:
+
+# 1. Move into the newly created project folder
+cd my-express-app
+# 2. Install all required npm packages
+npm install
+# 3. Start the application server
+npm start
+
+Now, open your web browser and go to http://localhost:3000. You will see a welcome page that says "Express - Welcome to Express".
+------------------------------
+## 3. Generated Folder Structure
+The Express CLI automatically scaffolds a professional project structure for you:
+
+my-express-app/
+├── bin/
+│   └── www             # The actual server entry point (configures ports & HTTP server)
+├── public/             # Static files (CSS, client-side JavaScript, Images)
+├── routes/             # App routing files (index.js, users.js)
+├── views/              # Frontend template files (index.ejs, error.ejs)
+├── app.js              # Core application file (configures middleware & links routes)
+├── package.json        # Project metadata and dependencies
+└── node_modules/       # Installed packages (created after running npm install)
+
+------------------------------
+## 4. Code Breakdown Example
+The CLI handles the underlying code setup seamlessly. Here is a glance at what the generated routes/index.js file looks like:
+
+const express = require('express');const router = express.Router();
+/* GET home page. */
+router.get('/', function(req, res, next) {
+  // Renders the index.ejs file located in the 'views' folder
+  res.render('index', { title: 'Express' }); 
+});
+
+module.exports = router;
+
+------------------------------
+To help you with your next setup steps, let me know:
+
+* Do you want to modify this CLI setup into a strict MVC architecture (adding custom Controllers and Models)?
+* Are you planning to build a REST API rather than a website that uses EJS views?
+
+
