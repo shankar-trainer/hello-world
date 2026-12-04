@@ -8,4 +8,10 @@ var app=express()
  
  app.use("/api/books",bookRoutes)
 
+ app.use("/",(req,resp)=>{
+    resp.send("book rest running")
+ })
+
  app.listen(3000)
+
+ //data-->model->controller-routes->app.js

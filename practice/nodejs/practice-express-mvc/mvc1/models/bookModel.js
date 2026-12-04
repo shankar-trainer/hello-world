@@ -1,8 +1,7 @@
 const books=require("../data/book")
 
-// console.log(books)
+console.log('book model ',books)
 
-exports.getAllBooks=(req,resp)=>{
-	// return resp.json(books.getAllBooks());
-	return books;
+exports.getAllBooks=()=>{
+	 return books;
 }
