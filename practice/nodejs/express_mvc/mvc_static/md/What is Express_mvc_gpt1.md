@@ -12,33 +12,33 @@ Express.js is a Node.js framework used to build web applications and REST APIs. 
 
 ## 1. Understand MVC with a simple example
 
-Suppose you are building an Employee Management System.
+    Suppose you are building an Employee Management System.
 
-You want to display all employees.
+    You want to display all employees.
 
-How does the application work?
+    How does the application work?
 
-Client (Postman / Browser)
+    Client (Postman / Browser)
 
-GET /api/employees
+        GET /api/employees
 
-Route
+    Route
 
-Which controller should handle this request?
+        Which controller should handle this request?
 
-Controller
+    Controller
 
-Handles request and response
+        Handles request and response
 
-Model
+    Model
 
-Gets employee data
+        Gets employee data
 
-Data Source
+        Data Source
 
-MySQL / MongoDB / Static JavaScript Array
+        MySQL / MongoDB / Static JavaScript Array
 
-JSON Response to Client
+        JSON Response to Client
 
 ## 2. What is Model?
 

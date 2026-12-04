@@ -8,7 +8,7 @@ const employeeRoutes = require("./routes/employeeRoutes");
 app.use(express.json());
 
 // Employee API routes
-app.use("/api/employees", employeeRoutes);
+app.use("/api/employees", employeeRoutes); // decides end point and redirect to employeeRoutes
 
 // Home route
 app.get("/", (req, res) => {
