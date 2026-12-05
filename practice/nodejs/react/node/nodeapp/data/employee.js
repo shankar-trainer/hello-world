@@ -1,58 +1,45 @@
-const emp_data = [
-    {
-        "id": 100001,
-        "name": "aman partap",
-        "dob": "2000-11-12",
-        "salary": 200000
-    },
-    
-    {
-        "id": 100002,
-        "name": "raman kumar",
-        "dob": "2000-1-11",
-        "salary": 260000
-    },
-    {
-        "id": 100003,
-        "name": "sita kumari",
-        "dob": "2003-1-2",
-        "salary": 290000
-    },
-    {
-        "id": 100004,
-        "name": "vijya pande",
-        "dob": "1998-10-22",
-        "salary": 780000
-    },
-    {
-        "id": 100005,
-        "name": "rita verma",
-        "dob": "1997-11-12",
-        "salary": 780000
-    },
-    {
-        "id": 100006,
-        "name": "vinita chhbara",
-        "dob": "2000-11-12",
-        "salary": 267000
-    },
-    {
-        "id": 100007,
-        "name": "mahindra singh",
-        "dob": "2005-11-11",
-        "salary": 75000
-    },
-    {
-        "id": 100008,
-        "name": "amita bhushan",
-        "dob": "1976-11-12",
-        "salary": 670000
-    },
-    {
-        "id": 100009,
-        "name": "aruna sharm",
-        "dob": "2000-11-12",
-        "salary": 256000
-    },
+const employee=[
+   {
+    'id':100001,
+    'name':'suresh kumar',
+    'salary':30000,
+    'dob':'10-feb-1999'
+   },
+   {
+    'id':100002,
+    'name':'paranav kumar',
+    'salary':20000,
+    'dob':'11-mar-1997'
+   },
+   {
+    'id':100003,
+    'name':'rahul kumar',
+    'salary':36000,
+    'dob':'17-jan-2001'
+   },
+   {
+    'id':100004,
+    'name':'ranjan kumar',
+    'salary':90000,
+    'dob':'25-jul-2003'
+   },
+   {
+    'id':100005,
+    'name':'parkash kumar',
+    'salary':65000,
+    'dob':'29-dec-1996'
+   },
+   {
+    'id':100006,
+    'name':'saurabh kumar',
+    'salary':78000,
+    'dob':'21-feb-1991'
+   },
+   {
+    'id':100007,
+    'name':'subham kumar',
+    'salary':70000,
+    'dob':'01-feb-1993'
+   }
 ]
-module.exports=emp_data;
+module.exports=employee;

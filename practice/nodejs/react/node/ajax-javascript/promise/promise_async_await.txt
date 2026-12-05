@@ -1,9 +1,13 @@
 How Fetch Uses Promises
+
 fetch() returns a Promise: When you call fetch() with a URL, it immediately returns a Promise object that is in a pending state. This allows the rest of your JavaScript code to run without blocking (asynchronous operation).
+
 The Promise resolves to a Response object: Once the network request is complete and the server responds (even with an HTTP error like 404), the promise is fulfilled (resolved) with a Response object. It's crucial to note that the fetch() promise only rejects on network errors or bad URLs, not on standard HTTP error status codes.
+
 Parsing the response body also uses Promises: To extract the actual data (like JSON or plain text) from the Response object, you use methods like response.json() or response.text(). These methods are also asynchronous and return a second Promise, which resolves with the parsed data. 
 
 Consuming the Promises
+
 You can handle the results of the fetch() promises using .then() and .catch() methods or with async/await syntax. 
 Using Promise Chaining (.then(), .catch()) 
 
@@ -28,6 +32,7 @@ fetch('https://api.example.com/data')
   });
 
 Using Async/Await
+
 The async/await syntax provides a cleaner, more synchronous-looking way to handle promises. 
 
 async function fetchData() {
@@ -55,12 +60,12 @@ in promise why not async and await used
 
 In JavaScript, async and await are actually built on top of promises; they are "syntactic sugar" that provides a cleaner, more readable way to work with promise-based asynchronous code, not an alternative to promises themselves. 
 Medium
-Medium
  +2
 You cannot use async and await in the absence of promises; they require a promise as the underlying mechanism for managing asynchronous operations. 
 
 Why You Can't Use async/await Without Promises
     async functions return promises: Any function declared with the async keyword will automatically wrap its return value in a Promise.resolve(). This ensures the function's result can be handled asynchronously by other parts of the code.
+
     await waits for a promise: The await keyword is designed to pause the execution of an async function until the promise it's given is settled (resolved or rejected). It literally cannot function without a "thenable" object (an object with a then method), which is the definition of a promise.
     Backward compatibility and structure: The JavaScript language designers chose to enforce the use of the async keyword to explicitly declare functions that will use await. This prevents a function's behavior (synchronous vs. potentially asynchronous) from changing unexpectedly based solely on its internal code, making the code's intent clearer. 
 
