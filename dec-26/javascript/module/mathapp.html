@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <script type="module">
+        import { pi } from './math.js';
+        import { add } from './math.js';
+        import area from './math.js';// no {} in default
+
+        alert("math pi is " + pi)
+        alert('sum of 10 and 20 is ' + add(10, 20))
+
+        var radius = 34.5
+        var circle_area = area(radius);
+
+        console.log("circle with radius " + radius + ' have area is ' + area(radius))
+
+    </script>
+</body>
+
+</html>

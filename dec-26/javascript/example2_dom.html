@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .col{
+            width:30%;
+            float:left;
+            border: solid;
+            padding: 10pt;
+            margin-left: 10pt;
+        }
+    </style>
+    <script>
+        var c=1
+        function increment(){
+            document.getElementById("id2").innerHTML='Count is '+(++c)
+        }
+        function decrement(){
+            document.getElementById("id2").innerHTML='Count is '+(--c)
+        }
+        
+        function reset(){
+            c=1
+            document.getElementById("id2").innerHTML='Count is '+(c)
+        }
+
+        function changeIt(){
+            var element=document.getElementById('id1')
+            alert("value is "+element.innerHTML)
+            element.innerHTML='greeting to javascript'
+        }
+    </script>
+</head>
+<body>
+
+    <div id="id1" onclick="changeIt()" class="col">
+       hello world
+    </div>
+
+    <div class="col">
+       <h2>Counter Program</h2>
+       <span id="id2">
+        Count is 1
+       </span>
+       <button onclick="increment()">increment</button>
+       <button onclick="reset()">reset</button>
+       <button onclick="decrement()">decrement</button>
+    </div>
+    
+</body>
+</html>

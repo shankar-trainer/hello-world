@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h2> Rest Operator </h2>
+    <script>
+
+        function addition(a, b) {
+            return a + b;
+        }
+
+        document.write(addition(11, 22))
+
+        document.write('<br>' + addition(11, 22, 33))
+
+        var sum = 0;
+
+        function addition1(a, ...b) {
+           for(s of b){
+            sum=sum+s;
+           }
+           return sum ;
+        }
+
+
+        document.write('<br>' + addition1(11, 22, 33))
+        document.write('<br>' + addition1(11, 22, 33,44))
+        document.write('<br>' + addition1(11, 22, 33,55))
+
+
+
+
+    </script>
+
+</body>
+
+</html>

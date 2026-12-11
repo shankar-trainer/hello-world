@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        function timer() {
+            alert("alarm is ringing")
+        }
+
+        setTimeout(timer, 5000)
+        alert('timer will ring after 5 seconds ')
+
+        // using arrow function
+
+        setTimeout(() => {
+            console.log('now calling ')
+        }, 7000);
+        
+        setTimeout(() => {
+                alert('called after 3 second ')
+                alert("<br>addition "+(4+5))
+                alert("<br> addition "+addition(40,50))
+        }, 3000);
+      
+        addition=(a,b)=>a+b
+
+        document.write('<p>addition of 4, 5 will displayed after 3 seconds ')
+        document.write('<p>addition of 40, 50 will displayed after 3 seconds ')
+
+    </script>
+
+</body>
+
+</html>

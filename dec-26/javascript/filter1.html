@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        const ar1 = [11, 2, 1, 3, 4, 5, 1, 9, 6]
+
+        ar2 = ar1.filter(a => a > 5)
+        console.log(ar2)
+        // find return first found value 
+        console.log(ar1.find(a => a > 5))
+        
+        ar2 = ar1.filter(a => a %2==0 )
+        console.log(ar2)
+      
+        var sum=ar1.reduce((a,b)=>a+b)
+        var mul=ar1.reduce((a,b)=>a*b)
+        console.log("sum is "+sum)
+        console.log("multiplication  is "+mul)
+
+
+    </script>
+
+</body>
+
+</html>

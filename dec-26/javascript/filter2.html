@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        //  sort by name and display it 
+        //  filter by name ends with kumari n sort n display 
+
+        const employees = [
+            {
+                "id": 10001,
+                "name": "ram kumar",
+                "dob": "10 jan 2000"
+            },
+            {
+                "id": 10002,
+                "name": "shyam kumar",
+                "dob": "10 jan 2000"
+            },
+            {
+                "id": 10003,
+                "name": "suresh kumar",
+                "dob": "10 jan 2000"
+            },
+            {
+                "id": 10003,
+                "name": "amitesh kumar",
+                "dob": "29 march 2000"
+            },
+            {
+                "id": 10005,
+                "name": "gita kumari",
+                "dob": "18 july 2000"
+            },
+            {
+                "id": 10006,
+                "name": "sita kumari",
+                "dob": "25 jan 2008"
+            },
+            {
+                "id": 10007,
+                "name": "shivansh kumar",
+                "dob": "22 jan 2005"
+            },
+            {
+                "id": 10008,
+                "name": "jaidev kumar",
+                "dob": "12 july 2000"
+            },
+            {
+                "id": 10009,
+                "name": "ramchandar kumar",
+                "dob": "10 feb 2002"
+            },
+            {
+                "id": 10010,
+                "name": "vijay kumar",
+                "dob": "10 dec 2001"
+            },
+        ]
+
+        document.write(JSON.stringify(employees))
+
+        employees.sort((a, b) => a.name.localeCompare(b.name))
+
+        document.write("<p> sorted  byt name<br>" + JSON.stringify(employees))
+
+        var emp1 = employees.filter(a => a.name.endsWith("kumari"))
+
+        document.write("<p><br>filtered values " + JSON.stringify(emp1))
+            
+    </script>
+</body>
+
+</html>

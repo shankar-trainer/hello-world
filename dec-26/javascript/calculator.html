@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .style1 {
+            border: solid;
+            margin-left: 250pt;
+            margin-top: 20pt;
+            background-color: lightyellow;
+            padding: 20pt;
+            width: 40%;
+        }
+    </style>
+    <script>
+
+        function addition() {
+            var a = document.getElementById('n1').value
+            var b = document.getElementById('n2').value
+
+            if (a == '') {
+                //         alert("number1 is blank")
+                document.getElementById('n1_err').style.color = 'red'
+                document.getElementById('n1').style.border = 'solid red'
+                document.getElementById('n1_err').
+                    innerHTML = 'number1 is blank'
+            }
+            else if (isNaN(a)) {
+                document.getElementById('n1_err').innerHTML = 'number1 is not a number'
+            }
+
+            else if (b == '') {
+                // alert("number2 is blank")
+                document.getElementById('n2_err').innerHTML = 'number2 is blank'
+            }
+            else if (isNaN(b)) {
+                document.getElementById('n2_err').innerHTML = 'number2 is not a number'
+            }
+            else {
+                var n1 = parseFloat(a)
+                var n2 = parseFloat(b)
+                document.getElementById('result').innerHTML = 'Addition is ' + (n1 + n2)
+            }
+        }
+        function division() {
+            var a = document.getElementById('n1').value
+            var b = document.getElementById('n2').value
+
+            if (a == '') {
+                document.getElementById('n1_err').style.color = 'red'
+                document.getElementById('n1').style.border = 'solid red'
+                document.getElementById('n1_err').
+                    innerHTML = 'number1 is blank'
+            }
+            else if (isNaN(a)) {
+                document.getElementById('n1_err').innerHTML = 'number1 is not a number'
+            }
+
+            else if (b == '') {
+                document.getElementById('n2_err').innerHTML = 'number2 is blank'
+            }
+
+            else if (isNaN(b)) {
+                document.getElementById('n2_err').innerHTML = 'number2 is not a number'
+            }
+
+            else {
+                try {
+                    if (b == 0) {
+                        throw ('divided by zero error')
+                    }
+                    else {
+                        var n1 = parseFloat(a)
+                        var n2 = parseFloat(b)
+                        document.getElementById('result').innerHTML = 'Division is ' + (n1 / n2)
+                    }
+                }
+                catch (e) {
+                    document.getElementById('n2_err').innerHTML = e
+                }
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <div class="style1">
+        <div>
+            <label>Enter Number1</label>
+            <input id="n1">
+            <span id="n1_err"></span>
+        </div>
+
+        <div>
+            <label>Enter Number2</label>
+            <input id="n2">
+            <span id="n2_err"></span>
+        </div>
+        <div>
+            <button onclick="addition()">Addition</button>
+            <button onclick="division()">Division</button>
+        </div>
+
+        <div>
+            <label>Result</label>
+            <label id="result">
+
+            </label>
+        </div>
+
+
+    </div>
+
+</body>
+
+</html>

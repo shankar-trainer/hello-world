@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+      function welcome(user){
+        console.log("welcome user "+user)
+      }
+
+      function addition(a,b){
+        console.log('addition is '+(a+b))
+      }
+
+      function greeting(add, callback){
+        add(11,22)
+        callback("suresh")
+      }
+
+      // passing the one function as the parameter of another function
+      greeting(addition,welcome)
+    </script>
+
+    
+</body>
+</html>

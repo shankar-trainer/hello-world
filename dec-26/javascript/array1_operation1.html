@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .col {
+            width: 40%;
+            border: solid;
+            padding: 20pt;
+            padding: 20pt;
+            float: left;
+            margin: 5pt;
+        }
+    </style>
+    <script>
+        var fruits = ['mango', 'guava', 'apple']
+
+        function fruits1() {
+            var s = "<ol>"
+            for (const element of fruits) {
+                s = s + "<li>" + element + "</li>"
+            }
+            s = s + "</ol>"
+            console.log(s)
+            document.getElementById('id2').innerHTML = s
+        }
+
+        function add_fruit() {
+            fruits.push(document.getElementById("id1").value)
+            fruits1()
+        }
+
+    </script>
+</head>
+
+<body onload="fruits1()">
+    <div class="col">
+        <div>enter fruit <input id="id1"></div>
+        <button onclick="add_fruit()">add </button>
+        <button onclick="remove_fruit()">remove </button>
+        <button onclick="add_fruit()">reverse </button>
+        <button onclick="add_fruit()">sort </button>
+    </div>
+
+    <div class="col" id="id2">
+
+    </div>
+
+
+</body>
+
+</html>

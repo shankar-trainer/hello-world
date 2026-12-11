@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <script>
+
+        const ar1 = [11, 2, 1, 3, 4, 5, 0, 9, 6]
+
+        console.log(ar1)
+
+        ar2 = ar1.map(function (a) {
+            return a * a
+        })
+        console.log(ar2)
+
+        ar3 = ar1.map((a) => a * a)
+        console.log(ar3)
+        // sorting 
+        ar1.sort(function (a, b) {
+            return a - b
+        })
+
+        console.log('sorted ascending ' + ar1)
+
+        ar1.sort((a, b) => b - a)
+        console.log('sorted in desc ' + ar1)
+
+    </script>
+
+</body>
+
+</html>

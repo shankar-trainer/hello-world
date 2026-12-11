@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        var a = 10
+        var b = 0
+        // var b = 5
+        function display() {
+            try {
+                alert("number1 is " + a)
+                alert("number2 is " + b)
+                if (b == 0) {
+                    throw ("in division denominator is zero")
+                }
+                else {
+                    alert("division  is " + (a / b))
+                }
+            }
+            catch (e) {
+               alert('Error is '+e)
+            }
+        }
+    </script>
+
+    <button onclick="display()">click me </button>
+</body>
+
+</html>
