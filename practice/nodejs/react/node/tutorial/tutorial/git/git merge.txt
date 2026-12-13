@@ -1,0 +1,82 @@
+To merge a feature branch into main, switch to main, pull the latest changes, and run git merge <branch-name>. [1] (
+bash
+# 1. Switch to the target branch (main)
+git checkout main
+
+# 2. Ensure main is up to date with the remote repository
+git pull origin main
+
+# 3. Merge your branch into main
+git merge feature-login
+
+# 4. Push the merged changes to the remote repository
+git push origin main
+Use code with caution.
+(Note: In newer versions of Git, you can also use git switch main instead of git checkout main.) [
+Optional Cleanup
+
+Once merged and pushed, you can safely delete the old feature branch: [1] (/
+bash
+# Delete local branch
+git branch -d feature-login
+
+# Delete remote branch (if it was pushed to GitHub/GitLab)
+git push origin --delete feature-login
+Use code with caution.
+
+Handling Merge Conflicts
+
+If both branches modified the same lines in a file, Git will pause the merge and ask you to resolve the conflict: [1] 
+
+1. Open the conflicting file(s) and edit the code between the <<<<<<<, =======, and >>>>>>> markers to keep what you want. [
+2. Stage the resolved file: git add <filename
+
+3. Complete the merge: git commit
+(To cancel the merge and revert everything back to how it was before, run git merge --abort.) [1] 
+Are you running into a merge conflict or trying to squash your commits into one before merging? Let me know and I can walk you through the exact commands for your setup.
+
+
+
+
+=============
+
+
+To merge a feature branch into main, switch to main, pull the latest changes, and run git merge <branch-name>. [1] (/goto?url=CAESkgEBxCJF1xggdza2YGPpVhirdWGXLx8AkE1lqkOti_dXchmBiM6nYTtH9qMTzhdx2sA7sG9hZmNmUt8jczEh5z6YRQyEf4O8-w4xeDjpqTmLLzo-Lp9EcwfZ8LgwgCdkSoZTX081F0mlw6Ie2VGllxpwdG8CyAwn2sGO5OdjAsFyvyYPS39DVlvi0Z1hdM_OPeqoNQ), [2] (/goto?url=CAESagHEIkXXztOBUD0siOQy66f5sdo186Sg9IMyT78Jt6PkfqIbpcjYLsN0EiUovuyB6gWiHC5-PBVsYt-srLQ3_-uYudjKR0tcE5uClaE04RFOcKrTq1zof7ssDMZXz8JM4KVBRpxFFsP_7ZY)
+
+Step-by-Step Example
+
+Assuming your feature branch is named feature-login: [1] (/goto?url=CAESkgEBxCJF1xggdza2YGPpVhirdWGXLx8AkE1lqkOti_dXchmBiM6nYTtH9qMTzhdx2sA7sG9hZmNmUt8jczEh5z6YRQyEf4O8-w4xeDjpqTmLLzo-Lp9EcwfZ8LgwgCdkSoZTX081F0mlw6Ie2VGllxpwdG8CyAwn2sGO5OdjAsFyvyYPS39DVlvi0Z1hdM_OPeqoNQ)
+bash
+# 1. Switch to the target branch (main)
+git checkout main
+
+# 2. Ensure main is up to date with the remote repository
+git pull origin main
+
+# 3. Merge your branch into main
+git merge feature-login
+
+# 4. Push the merged changes to the remote repository
+git push origin main
+Use code with caution.
+(Note: In newer versions of Git, you can also use git switch main instead of git checkout main.) [1] (/goto?url=CAESagHEIkXXztOBUD0siOQy66f5sdo186Sg9IMyT78Jt6PkfqIbpcjYLsN0EiUovuyB6gWiHC5-PBVsYt-srLQ3_-uYudjKR0tcE5uClaE04RFOcKrTq1zof7ssDMZXz8JM4KVBRpxFFsP_7ZY)
+
+Optional Cleanup
+
+Once merged and pushed, you can safely delete the old feature branch: [1] (/goto?url=CAESdgHEIkXXSgrPpcPymyBPbbqtjGJLss4GosOuHBBZLtP53RCWaEVLaJylr8dWUNEwliPm6F3yVwVy9b4QLW0sWtoinhFtgTkrUvRHrZ0wWKwwQ8c4O0nWJCIsAR32X0jznsRjPgzjuuMEr6Ik0sGQszIE_ATooiM), [2] (/goto?url=CAESagHEIkXXztOBUD0siOQy66f5sdo186Sg9IMyT78Jt6PkfqIbpcjYLsN0EiUovuyB6gWiHC5-PBVsYt-srLQ3_-uYudjKR0tcE5uClaE04RFOcKrTq1zof7ssDMZXz8JM4KVBRpxFFsP_7ZY)
+bash
+# Delete local branch
+git branch -d feature-login
+
+# Delete remote branch (if it was pushed to GitHub/GitLab)
+git push origin --delete feature-login
+Use code with caution.
+
+Handling Merge Conflicts
+
+If both branches modified the same lines in a file, Git will pause the merge and ask you to resolve the conflict: [1] (/goto?url=CAESaAHEIkXXGISHBaW92GZNz38orGCOIdMm8CCtUMhNcefDvelV1EJo3PDrpXMNcpGtAOPLIkxP3gj4ciC3RjznhsQtqP6PAJ3ItNNzPT-WLkVaTv_ZKbSV7BNi_J05Nqub7UcI__d-9KBu)
+1. Open the conflicting file(s) and edit the code between the <<<<<<<, =======, and >>>>>>> markers to keep what you want. [1] (/goto?url=CAESeAHEIkXXrchYb-IjcwPdD5DxLiDYjO1Tl71StfQdTOgPo6LpOhtyYi5C6O0mwYbGLrC_5Be0E2_br2zH6eB1_ZnezAZFJ8ovt7bMsvyzkY6llW5CIFMq521-UYMl53jiJUl6-3V-by3Xj9xgNhyih37RPLqIsv9xkA), [2] (/goto?url=CAESaAHEIkXXGISHBaW92GZNz38orGCOIdMm8CCtUMhNcefDvelV1EJo3PDrpXMNcpGtAOPLIkxP3gj4ciC3RjznhsQtqP6PAJ3ItNNzPT-WLkVaTv_ZKbSV7BNi_J05Nqub7UcI__d-9KBu)
+2. Stage the resolved file: git add <filename> [1] (/goto?url=CAESaAHEIkXXGISHBaW92GZNz38orGCOIdMm8CCtUMhNcefDvelV1EJo3PDrpXMNcpGtAOPLIkxP3gj4ciC3RjznhsQtqP6PAJ3ItNNzPT-WLkVaTv_ZKbSV7BNi_J05Nqub7UcI__d-9KBu)
+3. Complete the merge: git commit
+(To cancel the merge and revert everything back to how it was before, run git merge --abort.) [1] (/goto?url=CAESkgEBxCJF1xggdza2YGPpVhirdWGXLx8AkE1lqkOti_dXchmBiM6nYTtH9qMTzhdx2sA7sG9hZmNmUt8jczEh5z6YRQyEf4O8-w4xeDjpqTmLLzo-Lp9EcwfZ8LgwgCdkSoZTX081F0mlw6Ie2VGllxpwdG8CyAwn2sGO5OdjAsFyvyYPS39DVlvi0Z1hdM_OPeqoNQ), [2] (/goto?url=CAESagHEIkXXztOBUD0siOQy66f5sdo186Sg9IMyT78Jt6PkfqIbpcjYLsN0EiUovuyB6gWiHC5-PBVsYt-srLQ3_-uYudjKR0tcE5uClaE04RFOcKrTq1zof7ssDMZXz8JM4KVBRpxFFsP_7ZY), [3] (/goto?url=CAESaAHEIkXXGISHBaW92GZNz38orGCOIdMm8CCtUMhNcefDvelV1EJo3PDrpXMNcpGtAOPLIkxP3gj4ciC3RjznhsQtqP6PAJ3ItNNzPT-WLkVaTv_ZKbSV7BNi_J05Nqub7UcI__d-9KBu)
+Are you running into a merge conflict or trying to squash your commits into one before merging? Let me know and I can walk you through the exact commands for your setup.
