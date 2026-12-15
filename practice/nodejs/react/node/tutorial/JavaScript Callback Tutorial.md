@@ -1715,3 +1715,155 @@ require only
 
 My recommendation: Don't just memorize ES6 syntax. Write small programs for every concept. Once you understand ES6, move to modern JavaScript (ES2017–ES2025), then DOM, React.js, and eventually Node.js.
 
+---
+
+Multiple Promises with Chaining in JavaScript
+
+In JavaScript, Promise chaining means executing multiple asynchronous operations one after another using .then().
+
+Each .then() receives the result returned by the previous .then().
+
+1. Basic Promise Chaining
+
+javascript
+
+const promise = new Promise((resolve, reject) => {
+    resolve(10);
+});
+
+promise
+    .then((result) => {
+        console.log(result); // 10
+        return result * 2;
+    })
+    .then((result) => {
+        console.log(result); // 20
+        return result + 5;
+    })
+    .then((result) => {
+        console.log(result); // 25
+    })
+    .catch((error) => {
+        console.log(error);
+    });
+
+Output:
+
+text
+
+10
+20
+25
+
+2. Multiple Promises with Chaining
+
+Suppose we want to perform three asynchronous operations:
+
+1. Get user details.
+2. Get user orders.
+3. Get order details.
+
+javascript
+
+function getUser() {
+    return new Promise((resolve) => {
+        resolve({ id: 1, name: "Rahul" });
+    });
+}
+
+function getOrders(userId) {
+    return new Promise((resolve) => {
+        resolve(["Order 101", "Order 102"]);
+    });
+}
+
+function getOrderDetails(order) {
+    return new Promise((resolve) => {
+        resolve(order + " - Delivered");
+    });
+}
+
+getUser()
+    .then((user) => {
+        console.log("User:", user);
+        return getOrders(user.id);
+    })
+    .then((orders) => {
+        console.log("Orders:", orders);
+        return getOrderDetails(orders[0]);
+    })
+    .then((details) => {
+        console.log("Details:", details);
+    })
+    .catch((error) => {
+        console.log("Error:", error);
+    });
+
+Output:
+
+text
+
+User: { id: 1, name: 'Rahul' }
+Orders: ['Order 101', 'Order 102']
+Details: Order 101 - Delivered
+
+3. Promise Chaining with Multiple Independent Promises
+
+You can also execute multiple promises together using Promise.all().
+
+javascript
+
+const promise1 = Promise.resolve("Apple");
+const promise2 = Promise.resolve("Banana");
+const promise3 = Promise.resolve("Mango");
+
+Promise.all([promise1, promise2, promise3])
+    .then((results) => {
+        console.log(results);
+        return results.length;
+    })
+    .then((count) => {
+        console.log("Total fruits:", count);
+    })
+    .catch((error) => {
+        console.log(error);
+    });
+
+Output:
+
+text
+
+['Apple', 'Banana', 'Mango']
+Total fruits: 3
+
+4. Promise Chaining vs Promise.all()
+
+Promise chaining | Promise.all()
+Executes operations sequentially when each depends on the previous result. | Executes independent promises concurrently.
+Uses multiple .then() methods. | Accepts an array of promises.
+Passes results from one step to another. | Returns all results together.
+
+5. Important Rules
+
+- Always return a promise or value inside .then() if the next step depends on it.
+- Every .then() returns a new promise.
+- Use .catch() to handle errors.
+- Avoid deeply nested .then() calls; use chaining instead.
+
+Remember:
+
+javascript
+
+promise1
+    .then(result1 => {
+        return promise2;
+    })
+    .then(result2 => {
+        return promise3;
+    })
+    .then(result3 => {
+        console.log(result3);
+    })
+    .catch(error => console.log(error));
+
+This is called Promise Chaining.

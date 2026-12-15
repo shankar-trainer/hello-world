@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+
+        function getUser() {
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    resolve({ id: 1, name: "John" });
+                }, 1000);
+            });
+        }
+
+        function getOrders(user) {
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    resolve(["Order 1", "Order 2"]);
+                }, 1000);
+            });
+        }
+
+        getUser()
+            .then(user => {
+                console.log("users ");
+                console.log(user);
+                return getOrders(user);
+            })
+            .then(orders => {
+                console.log("Orders ");
+                console.log(orders);
+            })
+            .catch(error => {
+                console.log(error);
+            });
+    </script>
+</body>
+
+</html>

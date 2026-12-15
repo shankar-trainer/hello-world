@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- asynchronous Promise -->
+    <script>
+        let promise = new Promise((resolve, reject) => {
+            if (true) {
+                setTimeout(() => {
+                    resolve("task completed")
+                }, 3000);
+            }
+            else {
+                setTimeout(() => {
+                    reject("task failed")
+                }, 4000);
+            }
+        })
+        console.log('promise will apear after 3 seconds  if success , 4 seconds if failed')
+        //        console.log(promise)
+        promise.then((result => {
+            console.log(result)
+        })).catch((error) =>
+            console.log(error)
+        )
+    </script>
+
+
+
+</body>
+
+</html>
