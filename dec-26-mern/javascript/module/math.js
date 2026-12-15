@@ -10,5 +10,6 @@ export function add(a, b) {
 export default  function  area(r){
     return Math.PI * r * r
 } 
+export const hello=(a)=>(a*a);
 
 
