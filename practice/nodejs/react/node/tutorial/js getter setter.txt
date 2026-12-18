@@ -1,0 +1,184 @@
+﻿In JavaScript, getters and setters are special methods that allow you to get and set the value of an object's properties.
+
+- Getter (get): Used to read a property.
+- Setter (set): Used to update a property.
+
+1. Simple example
+
+javascript
+
+const person = {
+    firstName: "John",
+    lastName: "Doe",
+
+    get fullName() {
+        return this.firstName + " " + this.lastName;
+    },
+
+    set fullName(value) {
+        const names = value.split(" ");
+        this.firstName = names[0];
+        this.lastName = names[1];
+    }
+};
+
+// Using getter
+console.log(person.fullName);
+// John Doe
+
+// Using setter
+person.fullName = "David Smith";
+
+console.log(person.firstName); // David
+console.log(person.lastName);  // Smith
+console.log(person.fullName);  // David Smith
+
+2. Getter and setter using a class
+
+javascript
+
+class Employee {
+    constructor(name, salary) {
+        this.name = name;
+        this._salary = salary;
+    }
+
+    // Getter
+    get salary() {
+        return this._salary;
+    }
+
+    // Setter
+    set salary(value) {
+        if (value < 0) {
+            console.log("Salary cannot be negative");
+        } else {
+            this._salary = value;
+        }
+    }
+}
+
+const emp = new Employee("John", 50000);
+
+// Getter
+console.log(emp.salary); // 50000
+
+// Setter
+emp.salary = 60000;
+
+console.log(emp.salary); // 60000
+
+emp.salary = -1000; // Salary cannot be negative
+
+3. Getter vs Setter
+
+Getter | Setter
+Uses get keyword | Uses set keyword
+Reads a property | Updates a property
+Does not take parameters | Takes exactly one parameter
+Returns a value | Usually updates a value
+
+4. Important interview question
+
+Why do we use getters and setters?
+
+1. To control access to object properties.
+2. To add validation before updating values.
+3. To hide internal implementation details.
+4. To calculate values dynamically when accessing properties.
+
+Remember:
+
+javascript
+
+// Getter: No parentheses
+console.log(emp.salary);
+
+// Setter: Assignment syntax
+emp.salary = 70000;
+
+You use getters and setters like normal properties, not like regular methods.
+
+
+_salary is a normal JavaScript property. The underscore (_) at the beginning is a naming convention that indicates the property is intended to be treated as internal or private.
+
+It is not a special JavaScript keyword.
+
+Example
+
+javascript
+
+class Employee {
+    constructor(salary) {
+        this._salary = salary;
+    }
+
+    // Getter
+    get salary() {
+        return this._salary;
+    }
+
+    // Setter
+    set salary(value) {
+        if (value >= 0) {
+            this._salary = value;
+        } else {
+            console.log("Invalid salary");
+        }
+    }
+}
+
+const emp = new Employee(50000);
+
+console.log(emp.salary); // 50000
+
+emp.salary = 60000;
+
+console.log(emp.salary); // 60000
+
+Why use _salary instead of salary?
+
+Because the getter and setter are both named salary.
+
+If we write:
+
+javascript
+
+get salary() {
+    return this.salary;
+}
+
+It calls itself repeatedly, resulting in a stack overflow.
+
+Instead, we use:
+
+- salary → Public property accessed by users.
+- _salary → Internal property that stores the actual value.
+
+Is _salary private?
+
+No! Anyone can access it:
+
+javascript
+
+console.log(emp._salary); // 60000
+
+If you want a genuinely private property in JavaScript, use #salary:
+
+javascript
+
+class Employee {
+    #salary = 50000;
+
+    get salary() {
+        return this.#salary;
+    }
+
+    set salary(value) {
+        if (value >= 0) {
+            this.#salary = value;
+        }
+    }
+}
+
+Interview tip: _property is a naming convention, whereas #property provides actual JavaScript private-field access restrictions.

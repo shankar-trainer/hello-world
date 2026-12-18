@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        class Employee {
+
+            constructor(id, name, salary) {
+                this.id = id;
+                this.name = name;
+                this.salary = salary
+            }
+            set id(id) {
+                this._id = id
+            }
+            get id() {
+                return this._id
+            }
+
+            getEmployee() {
+                console.log("id is " + this.id);
+                console.log("name is " + this.name)
+                console.log("salary is " + this.salary)
+            }
+        }
+
+        //  emp=new Employee(10001,"lalal kumar//",78000);
+        //  emp.getEmployee();
+        // console.log("name is "+emp.name)
+
+        class Manager extends Employee {
+            constructor(state, city, id, name, salary) {
+                super(id, name, salary)
+                this.state = state;
+                this.city = city
+            }
+
+            getManagerInfo() {
+                console.log("manager data  ")
+                super.getEmployee()
+                console.log("state " + this.state)
+                console.log("city " + this.city)
+            }
+        }
+        manager1 = new Manager("up", "ghaziabad", 10009, "shital verma", 20000)
+
+        manager1.getManagerInfo()
+    </script>
+
+</body>
+
+</html>

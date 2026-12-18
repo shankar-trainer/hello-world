@@ -1,0 +1,38 @@
+git config --list 
+
+git init 
+
+===================
+echo "# abes_mern" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/shankar-trainer/abes_mern.git
+git push -u origin main
+…or push an existing repository from the command line
+git remote add origin https://github.com/shankar-trainer/abes_mern.git
+git branch -M main
+git push -u origin main
+===============================================
+C:\test1\2026\git-repo1>git init 
+C:\test1\2026\git-repo1>git branch -M main
+C:\test1\2026\git-repo1>git remote add origin https://github.com/shankar-trainer/abes_mern.git
+
+C:\test1\2026\git-repo1>notepad  readme-git.txt
+C:\test1\2026\git-repo1>git add readme-git.txt
+
+C:\test1\2026\git-repo1>git commit -m "added"
+[main (root-commit) b038e6b] added
+ 1 file changed, 11 insertions(+)
+ create mode 100644 readme-git.txt
+
+C:\test1\2026\git-repo1>git push -u origin main
+C:\test1\2026\git-repo1>git branch
+* main
+---------------------------------------------
+git clone = git init +git pull+git remote 
+
+C:\test1\2026>mkdir git-repo2
+C:\test1\2026>cd  git-repo2
+C:\test1\2026\git-repo2>git clone https://github.com/shankar-trainer/abes_mern.git
