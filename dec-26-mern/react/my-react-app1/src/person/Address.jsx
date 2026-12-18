@@ -1,8 +1,22 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export const Address = (props) => {
-    const [time,startTimer]=useState(1)
+    const [clock, startClock] = useState(new Date().toLocaleTimeString())
+    const [time, startTimer] = useState(1)
     const [addr, setAddr] = useState({ "id": 1, "city": "noida", "state": "up" })
+
+    useEffect(() => {
+        console.log('use effect called ')
+        console.log('address is  ' + JSON.stringify(addr))
+        document.title = 'hooks program'
+        startClock1();
+    })
+
+    const startClock1 = () => {
+        setInterval(() => {
+            startClock(new Date().toLocaleTimeString())
+        }, 1000);
+    }
     const changeId = () => {
         setAddr(
             {
@@ -12,43 +26,37 @@ export const Address = (props) => {
         )
     }
 
-    const startTimer1=()=>{
-        startTimer(()=>{
-            setInterval(() => {
-                startTimer(p=>p+1)
-            }, 1000)
-        })
+    const startTimer1 = () => {
+        setInterval(() => {
+            startTimer(p => p + 1);
+            clearInterval();
+        }, 1000)
     }
-    //const addr1={};
-    //const addr2={};
 
-    const changeAddress=()=>{
-      //  addr1=addr
-        setAddr({...addr, id:90000777,"city":"lucknow","state":"uttar pardesh"})
-       // addr2=addr
+    const changeAddress = () => {
+        setAddr({ ...addr, id: 90000777, "city": "lucknow", "state": "uttar pardesh" })
     }
     return (
-        <div className="container border-primary w-50 p-5 m-5 bg-info text-danger">
-            <p>Timer is {time}</p>
-            Address is  {JSON.stringify(addr)}
+        <div className="container border-primary w-50 p-5 m-5 bg-secondary text-light">
+            <div className="row border border-warning">
+                <p className="col border border-light mt-2 ms-2">Timer is {time}</p>
+                <p className="col border border-light ms-1 mt-2 me-2">{clock}</p>
+            </div>
+
+            <div className="row border border-light p-5">
+                Address is  {JSON.stringify(addr)}
+            </div>
+
+            <div className="row border border-light p-2 mt-2">
             <p> id is {addr.id} </p>
             <p> city is {addr.city} </p>
             <p> state is {addr.state} </p>
             <p>Country is {props.country}</p>
-
             <p><button onClick={changeId}>change id </button>
-            <button onClick={changeAddress}>change address </button></p>
-           
-            <button onClick={startTimer1}>start timer </button>
-           
-            <button onClick={()=>{
-            setInterval(() => {
-                startTimer(p=>p+1)
-            }, 1000)
-        }}>start timer1 </button>
-           
-            {/* {JSON.stringify(addr1)}<p></p>
-            {JSON.stringify(addr2)} */}
+                <button onClick={changeAddress}>change address </button></p>
+            <button onClick={startTimer1}
+            className="w-25">start timer </button>
+            </div>
         </div>
     )
 }
