@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        label {
+            width: 110pt;
+            float: left;
+            color: blue;
+        }
+    </style>
+</head>
+
+<body>
+    <form style="border: inset 10pt blue;width:40%;padding: 20pt;
+    margin: 50pt;background-color: aqua;" method="get">
+        <div>
+            <label>enter id</label>
+            <input name="id" type="number" required placeholder="enter id" autofocus>
+        </div>
+
+        <div>
+            <label>enter password</label>
+            <input name="pass" type="password" required placeholder="enter password">
+        </div>
+
+        <div>
+            <label>enter email</label>
+            <input name="email" type="email" required placeholder="enter email">
+        </div>
+
+        <div>
+            <label>enter dob</label>
+            <input name="dob" type="date" required placeholder="enter dob">
+        </div>
+        <div>
+            <label>enter entry time</label>
+            <input name="entry_time" type="time" required>
+        </div>
+
+        <div>
+            <label>enter pin code</label>
+            <input name="pincode" type="text" required pattern="[0-8]{6}" title="777777">
+        </div>
+        
+        <div>
+            <label>give number to your proficiency between 1 -10 </label>
+            <input type="range" max="10" min="1" name="proficiency">
+        </div>
+
+        <div>
+            <label>enter one hobbie</label>
+            <input list="hobby" />
+
+            <datalist id="hobby">
+                <option value="music"></option>
+                <option value="reading"></option>
+                <option value="touring"></option>
+                <option value="driving"></option>
+                <option value="cricket"></option>
+            </datalist>
+        </div>
+
+
+
+        <div>
+            <input type="submit">
+            <input type="reset">
+        </div>
+
+
+    </form>
+
+</body>
+
+</html>

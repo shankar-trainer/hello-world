@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<script>
+    var ar1=[1,2,3,4,5,6]
+    var ar2=ar1 // ar1 n ar2 both refers same 
+
+    console.log(ar1)
+    console.log(ar2)
+
+    ar2.push(999)
+    console.log(ar1)
+// spread operator makes separate copy denoted by ...
+
+ar3=[...ar1]
+document.write('ar3 ',ar3)
+ar1.push(777)
+document.write('<p>ar2 ',ar2)
+
+document.write('<p>ar3 ',ar3)
+
+    var user1={
+        "id":100001,
+        "name":"kamal",
+        "salary":20000,
+    }
+    
+var user2=user1;
+
+var user3={...user1};
+
+user1.id=878787;
+document.write('<p>user2 ',JSON.stringify(user2))
+
+document.write('<p>user3 ',JSON.stringify(user3))
+
+
+
+
+</script>
+
+    
+</body>
+</html>

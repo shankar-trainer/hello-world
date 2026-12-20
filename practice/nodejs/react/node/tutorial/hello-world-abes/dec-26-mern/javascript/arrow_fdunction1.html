@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        function hello() {
+            document.write("hello world")
+        }
+        hello();
+        // using arrow function
+        hello1 = () => document.write("hello to javascript")
+        hello1();
+
+        const addition=function(a, b){
+            return a+b;
+        }
+
+        var res=addition(11,22)
+        document.write("result is "+res)
+
+        // using arrow function 
+        const addition1=(a,b)=>a+b
+        document.write("<p>addition is "+addition1(11,33))
+
+        const ar1=[11,2,1,3,4,5,0,9,6]
+
+        ar1.forEach(element => {
+            document.write("<br>"+element)
+        });
+
+
+    </script>
+
+</body>
+
+</html>

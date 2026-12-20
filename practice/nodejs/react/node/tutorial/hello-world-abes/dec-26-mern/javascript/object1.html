@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>Page Title</title>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <link rel='stylesheet' type='text/css' media='screen' href='main.css'>
+    <style>
+        td {
+            border: solid;
+        }
+    </style>
+</head>
+
+<body>
+    <script>
+        const book1 = [{
+            "isbn": 88787878,
+            "banme": 'javascript for beginner',
+            "cost": 1200,
+            displayBook() {
+                alert("book is " + JSON.stringify(book))
+            }
+        }]
+        const book = {
+            "isbn": 88787878,
+            "banme": 'javascript for beginner',
+            "cost": 1200,
+            displayBook() {
+                alert("book is " + JSON.stringify(book))
+            }
+        }
+        const employees = [
+            {
+                "id": 10001,
+                "name": "ram kumar",
+                "dob": "10 jan 2000"
+            },
+            {
+                "id": 10002,
+                "name": "shyam kumar",
+                "dob": "10 jan 2000"
+            },
+            {
+                "id": 10003,
+                "name": "suresh kumar",
+                "dob": "10 jan 2000"
+            },
+            {
+                "id": 10003,
+                "name": "amitesh kumar",
+                "dob": "29 march 2000"
+            },
+            {
+                "id": 10005,
+                "name": "gita kumar1",
+                "dob": "18 july 2000"
+            },
+            {
+                "id": 10006,
+                "name": "sita kumari",
+                "dob": "25 jan 2008"
+            },
+            {
+                "id": 10007,
+                "name": "shivansh kumar",
+                "dob": "22 jan 2005"
+            },
+            {
+                "id": 10008,
+                "name": "jaidev kumar",
+                "dob": "12 july 2000"
+            },
+            {
+                "id": 10009,
+                "name": "ramchandar kumar",
+                "dob": "10 feb 2002"
+            },
+            {
+                "id": 10010,
+                "name": "vijay kumar",
+                "dob": "10 dec 2001"
+            },
+        ]
+
+        document.write("book info<p>")
+
+        document.write("<br>book in json format <br> " + JSON.stringify(book) + "<br>")
+
+        document.write("<p><br>isbn " + book.isbn)
+        document.write("<br>isbn " + book.banme)
+        document.write("<br>isbn " + book.cost)
+
+        book.displayBook()
+        document.write("all employees " + JSON.stringify(employees))
+
+        document.write("<table style='border:solid'>")
+        for (const emp of employees) {
+            document.write("<tr>")
+            document.write("<td>" + emp.id + "</td>")
+            document.write("<td>" + emp.name + "</td>")
+            document.write("<td>" + emp.dob + "</td>")
+
+            document.write("</tr>")
+
+        }
+
+        document.write("</table>")
+
+
+    </script>
+
+</body>
+
+</html>

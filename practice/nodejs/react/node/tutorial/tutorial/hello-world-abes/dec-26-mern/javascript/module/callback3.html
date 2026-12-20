@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .col {
+            width: 30%;
+            margin-left: 10pt;
+            margin-top: 20pt;
+            padding: 20pt;
+            border: solid;
+            float: left;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>set Interval </h1>
+    <script>
+        setInterval(() => {
+            console.log('hello after each 2 seconds ')
+        }, 2000);
+
+        function myclock() {
+            document.getElementById("clock_id").innerHTML = new Date().toLocaleTimeString()
+        }
+        setInterval(myclock, 1000)
+
+        var c=0
+        setInterval(() => {
+            document.getElementById("counter_id").innerHTML =c+++" : seconds"
+        }, 1000);
+    </script>
+
+    <div class="col">
+        <h3>Clock</h3>
+        <label id="clock_id"></label>
+    </div>
+
+    <div class="col">
+        <H3>Timer</H3>
+        <label id="counter_id"></label>
+    </div>
+
+</body>
+
+</html>

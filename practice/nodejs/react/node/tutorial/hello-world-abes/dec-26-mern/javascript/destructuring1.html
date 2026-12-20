@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // default values
+
+        var ar1 = [1, 2, 3]
+
+        var [a = 5, b = 7, c = 9] = ar1
+        // var [a,b,c]=ar1
+
+        console.log(a)
+        console.log(b)
+        console.log(c)
+        // using rest operator 
+        var [x, y, z] = [1, 2, 3]
+
+        var [x1, y1, ...z1] = [1, 2, 3, 4, 5, 6]
+        const customer = {
+            "id": 100001, "name": "suresh kumar", "location": "delhi"
+        }
+
+      const{id,...data}=customer
+     
+      console.log(z1)
+      console.log(data)
+    </script>
+
+</body>
+
+</html>
