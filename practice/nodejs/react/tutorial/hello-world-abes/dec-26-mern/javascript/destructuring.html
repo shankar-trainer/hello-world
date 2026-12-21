@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        [a, b, c] = [1, 2, 3]
+        console.log('a', a)
+        console.log('b', b)
+        console.log('c', c)
+
+        const student = {
+            "roll": 100001,
+            "name": "jayant kumar",
+            "subject": "math"
+        };
+        // var my_roll=student.roll
+
+        // destructuring way 
+        const { roll, name, subject } = student;
+
+        console.log(name)
+        console.log(`roll is ${roll}\nmy_name is ${name}\nmy_subject is ${subject}`)
+        
+        const stud1={...student};
+        // destructuring with spread operator
+
+        console.log(JSON.stringify(stud1))
+
+        // Array destructring 
+
+        var ar1=[11,22,33,44,55]
+        [a,b,c]=ar1
+         console.log(a,'-','-',b,'-',c)
+         
+
+
+    </script>
+
+</body>
+
+</html>
