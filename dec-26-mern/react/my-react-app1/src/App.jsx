@@ -124,6 +124,8 @@ import MyBook from './Book/MyBook'
 import Counter from './employee/Counter'
 import Employee from './employee/Employee'
 import { CustomerForm } from './form/CustomerForm'
+import MyForm from './form/MyForm'
+import MyForm1 from './form/MyForm1'
 import { Address } from './person/Address'
 import MyCounter from './person/MyCounter'
 import { Person } from './person/Person'
@@ -141,7 +143,9 @@ import User from './user/user'
 {/* <MyCounter></MyCounter> */}
 {/* <Person></Person> */}
 {/* <Address country="india"></Address> */}
-<CustomerForm></CustomerForm>
+{/* <CustomerForm></CustomerForm> */}
+{/* <MyForm></MyForm> */}
+<MyForm1></MyForm1>
     </div>
   )
  }
