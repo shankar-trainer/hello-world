@@ -10,6 +10,7 @@ export const CustomerForm = () => {
     const [name_err, setName_Err] = useState('')
     const [salary_err, setSalary_Err] = useState(0)
     const [status, setStatus] = useState("hidden")
+    const [status1, setStatus1] = useState(false)
 
     const onNameChange = (e) => {
         var name1 = e.target.value
@@ -93,27 +94,43 @@ export const CustomerForm = () => {
 
                 <div className="row mt-1">
                     <button type="submit" className="btn btn-success col-md-4"
-                     onClick={(event)=>{
-                        event.preventDefault()
+                        onClick={(event) => {
+                            event.preventDefault()
+                            setStatus("visible")
+                        }}
 
-                    //   setStatus(p=>({
-                    //     ...p,status:"visible"
-                    //   }))
-
-                     setStatus("visible")
-                     }}
                     >send</button>
                     <button type="reset" className="btn btn-success col-md-4 ms-1">cancel</button>
+                </div>
+
+                <div className="row mt-1">
+                    <button type="submit" className="btn btn-warning w-25"
+                        onClick={(e) => {
+                            e.preventDefault();
+                            setStatus1(true)
+                        }
+                        }>
+                         send1 
+                    </button>
+
                 </div>
             </form>
 
 
-            <div style={{ visibility:status }} className="row w-75 bg-info p-5 m-5">
+            <div style={{ visibility: status }} className="row w-75 bg-info p-5 m-5">
                 <div className="col-md-12">Id is {id}</div>
                 <div className="col-md-12">Name is {name}</div>
                 <div className="col-md-12">Salary is {salary}</div>
             </div>
+            {
+                status1 &&
 
+                <div className="row w-75 bg-info p-5 m-5">
+                    <div className="col-md-12">Id is {id}</div>
+                    <div className="col-md-12">Name is {name}</div>
+                    <div className="col-md-12">Salary is {salary}</div>
+                </div>
+            }
 
         </div>
     )
