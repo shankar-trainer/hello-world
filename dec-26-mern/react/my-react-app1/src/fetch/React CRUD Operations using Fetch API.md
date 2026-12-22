@@ -61,6 +61,7 @@ http://localhost:3000/students
 There are four main operations:
 
 Operation | HTTP Method | Fetch purpose
+|---|---|---|
 Create | POST | Add student
 Read | GET | Display students
 Update | PUT | Update student

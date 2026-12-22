@@ -121,8 +121,8 @@
 
 // import './App.css'
 import MyBook from './Book/MyBook'
-import Counter from './employee/Counter'
-import Counter1 from './hook/Counter1'
+// import Counter from './employee/Counter'
+// import Counter1 from './hook/Counter1'
 
 import Employee from './employee/Employee'
 import User from './user/user'
@@ -135,7 +135,8 @@ import { Ref_Timer } from './ref/Ref_Timer'
 import { Ref_Timer1 } from './ref/Ref_Timer1'
 import { Ref_Timer2 } from './ref/Ref_Timer2'
 import { Ref_Form1 } from './ref/Ref_Form1'
-
+import {Counter} from './customhook/Counter'
+import { Student } from './fetch/Student'
  function App(){
   return(
     <div>
@@ -154,7 +155,9 @@ import { Ref_Form1 } from './ref/Ref_Form1'
 {/* <Ref_Timer></Ref_Timer> */}
 {/* <Ref_Timer1></Ref_Timer1> */}
 {/* <Ref_Timer2></Ref_Timer2> */}
-<Ref_Form1></Ref_Form1>
+{/* <Ref_Form1></Ref_Form1> */}
+{/* <Counter></Counter> */}
+<Student></Student>
     </div>
   )
  }

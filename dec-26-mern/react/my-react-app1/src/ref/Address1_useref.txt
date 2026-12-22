@@ -1,0 +1,158 @@
+import { useEffect, useState } from "react";
+
+export const Address = (props) => {
+    const [clock, startClock] = useState(new Date().toLocaleTimeString())
+    const [time, startTimer] = useState(1)
+    const [addr, setAddr] = useState({ "id": 1, "city": "noida", "state": "up" })
+
+    useEffect(() => {
+        console.log('use effect called ')
+        console.log('address is  ' + JSON.stringify(addr))
+        document.title = 'hooks program'
+        startClock1();
+    })
+
+let clockInterval;
+
+const startClock1 = () => {
+    clockInterval = setInterval(() => {
+        startClock(new Date().toLocaleTimeString());
+    }, 1000);
+};
+
+const stopClock1 = () => {
+    clearInterval(clockInterval);
+};
+
+    const changeId = () => {
+        setAddr(
+            {
+                ...addr,
+                id: 10001
+            }
+        )
+    }
+
+
+    const changeAddress = () => {
+        setAddr({ ...addr, id: 90000777, "city": "lucknow", "state": "uttar pardesh" })
+    }
+    return (
+        <div className="container border-primary w-50 p-5 m-5 bg-secondary text-light">
+            <div className="row border border-warning">
+                <p className="col border border-light mt-2 ms-2">Timer is {time}</p>
+                <p className="col border border-light ms-1 mt-2 me-2">{clock}</p>
+            </div>
+
+            <div className="row border border-light p-5">
+                Address is  {JSON.stringify(addr)}
+            </div>
+
+            <div className="row border border-light p-2 mt-2">
+            <p> id is {addr.id} </p>
+            <p> city is {addr.city} </p>
+            <p> state is {addr.state} </p>
+            <p>Country is {props.country}</p>
+            <p><button onClick={changeId}>change id </button>
+                <button onClick={changeAddress}>change address </button></p>
+            <button onClick={startTimer1}
+            className="w-25">start timer </button>
+            </div>
+        </div>
+    )
+}
+--------------
+
+Use separate variables outside the functions instead of useRef.
+
+1. Clock
+
+jsx
+
+let clockInterval;
+
+const startClock1 = () => {
+    clockInterval = setInterval(() => {
+        startClock(new Date().toLocaleTimeString());
+    }, 1000);
+};
+
+const stopClock1 = () => {
+    clearInterval(clockInterval);
+};
+
+2. Timer
+
+jsx
+
+let timerInterval;
+
+const startTimer1 = () => {
+    timerInterval = setInterval(() => {
+        startTimer(p => p + 1);
+    }, 1000);
+};
+
+const stopTimer1 = () => {
+    clearInterval(timerInterval);
+};
+
+Note: If you're using these inside a React functional component, declare clockInterval and timerInterval outside the component or use another persistent storage approach. Regular variables inside the component can reset on re-render.
+
+
+--using 
+
+You need to store the interval IDs separately using useRef or variables, then use clearInterval() with the corresponding ID.
+
+1. Clock (Start and Stop)
+
+jsx
+
+const clockInterval = useRef(null);
+
+const startClock1 = () => {
+    if (clockInterval.current) return;
+
+    clockInterval.current = setInterval(() => {
+        startClock(new Date().toLocaleTimeString());
+    }, 1000);
+};
+
+const stopClock1 = () => {
+    clearInterval(clockInterval.current);
+    clockInterval.current = null;
+};
+
+2. Timer (Start and Stop)
+
+jsx
+
+const timerInterval = useRef(null);
+
+const startTimer1 = () => {
+    if (timerInterval.current) return;
+
+    timerInterval.current = setInterval(() => {
+        startTimer(p => p + 1);
+    }, 1000);
+};
+
+const stopTimer1 = () => {
+    clearInterval(timerInterval.current);
+    timerInterval.current = null;
+};
+
+Important
+
+- startClock1() starts the clock.
+- stopClock1() stops the clock.
+- startTimer1() starts the timer.
+- stopTimer1() stops the timer.
+- Both intervals work independently.
+- The if condition prevents multiple intervals from starting accidentally.
+
+Note: Make sure you import useRef from React:
+
+jsx
+
+import { useRef } from "react";
