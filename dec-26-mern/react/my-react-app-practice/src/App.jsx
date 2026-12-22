@@ -130,6 +130,11 @@ import { User1 } from './hook/User1'
 import { Form2 } from './hook/Form2'
 import { RefCounter } from './ref/RefCounter'
 import State_Ref from './ref/State_Ref'
+import {SetState_Start_stop_timer } from './ref/SetState_Start_stop_timer'
+import { Ref_Timer } from './ref/Ref_Timer'
+import { Ref_Timer1 } from './ref/Ref_Timer1'
+import { Ref_Timer2 } from './ref/Ref_Timer2'
+import { Ref_Form1 } from './ref/Ref_Form1'
 
  function App(){
   return(
@@ -144,7 +149,12 @@ import State_Ref from './ref/State_Ref'
       {/* <User1></User1> */}
       {/* <Form2></Form2> */}
 {/* <RefCounter></RefCounter> */}
-<State_Ref></State_Ref>
+{/* <State_Ref></State_Ref> */}
+{/* <SetState_Start_stop_timer></SetState_Start_stop_timer> */}
+{/* <Ref_Timer></Ref_Timer> */}
+{/* <Ref_Timer1></Ref_Timer1> */}
+{/* <Ref_Timer2></Ref_Timer2> */}
+<Ref_Form1></Ref_Form1>
     </div>
   )
  }
