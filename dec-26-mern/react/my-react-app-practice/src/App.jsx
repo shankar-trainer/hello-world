@@ -127,6 +127,9 @@ import Counter1 from './hook/Counter1'
 import Employee from './employee/Employee'
 import User from './user/user'
 import { User1 } from './hook/User1'
+import { Form2 } from './hook/Form2'
+import { RefCounter } from './ref/RefCounter'
+import State_Ref from './ref/State_Ref'
 
  function App(){
   return(
@@ -137,9 +140,11 @@ import { User1 } from './hook/User1'
       {/* <Counter></Counter> */}
       
       {/* <MyBook country="india" publication=""></MyBook> */}
-      <Counter1></Counter1>
+      {/* <Counter1></Counter1> */}
       {/* <User1></User1> */}
-
+      {/* <Form2></Form2> */}
+{/* <RefCounter></RefCounter> */}
+<State_Ref></State_Ref>
     </div>
   )
  }
