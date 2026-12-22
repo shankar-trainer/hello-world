@@ -1,0 +1,16 @@
+{
+  "students": [
+    {
+      "id": "1",
+      "name": "Rahul",
+      "email": "rahul@gmail.com",
+      "course": "React"
+    },
+    {
+      "id": "2",
+      "name": "Amit",
+      "email": "amit@gmail.com",
+      "course": "Java"
+    }
+  ]
+}
