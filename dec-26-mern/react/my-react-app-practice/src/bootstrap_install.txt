@@ -1,0 +1,8 @@
+npm i bootstrap
+2. Import Bootstrap CSS
+
+In your src/main.jsx or src/index.js, add:
+
+
+jsx
+import 'bootstrap/dist/css/bootstrap.min.css';

@@ -5,7 +5,7 @@ Here's a complete example with Name, Email, and Password validation.
 React form validation using useRef
 
 jsx
-
+````
 
 import React, { useRef } from "react";
 
@@ -87,7 +87,7 @@ function FormValidation() {
 }
 
 export default FormValidation;
-
+````
 
 How does useRef work?
 
@@ -102,9 +102,9 @@ Creates a reference to store the input DOM element.
 2. Connect ref to input
 
 jsx
-
+````
 <input ref={nameRef} />
-
+````
 Now nameRef.current points to that input element.
 
 3. Get the input value
@@ -126,6 +126,7 @@ Automatically focuses the input when validation fails.
 Important difference
 
 useRef | useState
+|---|---|
 Doesn't trigger re-render | Triggers re-render
 Accesses DOM directly | Manages React state
 Useful for form references | Useful for live validation messages

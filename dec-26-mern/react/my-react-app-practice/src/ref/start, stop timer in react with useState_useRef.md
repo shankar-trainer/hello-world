@@ -1,4 +1,4 @@
-# start, stop timer in react with useRef
+#start, stop timer in react with useRef
 
 In React, you can create a Start and Stop Timer using useState, useRef, and JavaScript's setInterval() and clearInterval().
 
@@ -8,7 +8,7 @@ The main use of useRef here is to store the interval ID so that you can stop the
 
 jsx
 
-```
+
 import React, { useState, useRef } from "react";
 
 function Timer() {
@@ -49,7 +49,6 @@ function Timer() {
 
 export default Timer;
 
-```
 
 2. How does it work?
 
@@ -93,7 +92,6 @@ Stops the interval and resets the ref.
 4. Important React interview concepts
 
 Concept | Purpose
-|---|---|
 useState | Stores seconds and updates UI
 useRef | Stores interval ID
 setInterval | Runs code repeatedly
@@ -108,7 +106,7 @@ Answer: Because changing the interval ID does not need to update the UI, so useR
 
 
 ---
-# start, stop timer in react with useState
+#start, stop timer in react with useRef
 
 You can create a Start, Stop, and Reset Timer using only useState in React.
 
@@ -121,7 +119,7 @@ We will use:
 1. Complete React code
 
 jsx
-```
+
 
 import React, { useState, useEffect } from "react";
 
@@ -169,7 +167,7 @@ function Timer() {
 }
 
 export default Timer;
-```
+
 
 2. How does it work?
 
@@ -289,7 +287,7 @@ const ref = useRef(initialValue);
 One of the most common uses of useRef is accessing DOM elements directly.
 
 jsx
-```
+
 import { useRef } from "react";
 
 function App() {
@@ -311,7 +309,7 @@ function App() {
 }
 
 export default App;
-```
+
 How it works:
 
 1. useRef(null) creates a reference.
@@ -333,7 +331,7 @@ Common use | DOM and mutable values | UI updates
 Example: useRef
 
 jsx
-```
+
 import { useRef } from "react";
 
 function App() {
@@ -350,13 +348,13 @@ function App() {
     </button>
   );
 }
-```
+
 The count increases, but React does not re-render the component.
 
 Example: useState
 
 jsx
-```
+
 import { useState } from "react";
 
 function App() {
@@ -368,7 +366,7 @@ function App() {
     </button>
   );
 }
-```
+
 Here, React re-renders the component whenever the count changes.
 
 4. Storing previous values
@@ -376,7 +374,7 @@ Here, React re-renders the component whenever the count changes.
 You can use useRef to remember a previous value.
 
 jsx
-```
+
 import { useEffect, useRef, useState } from "react";
 
 function App() {
@@ -398,7 +396,7 @@ function App() {
     </div>
   );
 }
-```
+
 5. Important interview questions
 
 Q1. Does changing ref.current cause a re-render?

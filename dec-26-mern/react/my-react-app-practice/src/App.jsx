@@ -137,6 +137,8 @@ import { Ref_Timer2 } from './ref/Ref_Timer2'
 import { Ref_Form1 } from './ref/Ref_Form1'
 import {Counter} from './customhook/Counter'
 import { Student } from './fetch/Student'
+import { Form_Validate } from './ref/Form_Validate'
+import { Form_Validate1 } from './ref/Form_Validate1'
  function App(){
   return(
     <div>
@@ -157,7 +159,9 @@ import { Student } from './fetch/Student'
 {/* <Ref_Timer2></Ref_Timer2> */}
 {/* <Ref_Form1></Ref_Form1> */}
 {/* <Counter></Counter> */}
-<Student></Student>
+{/* <Student></Student> */}
+{/* <Form_Validate></Form_Validate> */}
+<Form_Validate1></Form_Validate1>
     </div>
   )
  }

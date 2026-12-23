@@ -6,8 +6,6 @@ cd myapp1
 npm start 
 
 localhost:3000
-
-
 		or 
 2.nd way 
 
