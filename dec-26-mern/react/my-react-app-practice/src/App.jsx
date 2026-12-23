@@ -137,6 +137,8 @@ import { Ref_Timer2 } from './ref/Ref_Timer2'
 import { Ref_Form1 } from './ref/Ref_Form1'
 import {Counter} from './customhook/Counter'
 import { Student } from './fetch/Student'
+import DynamicForm from './dynamicform/DynamicForm'
+import Parent from './statelift/Parent'
  function App(){
   return(
     <div>
@@ -157,7 +159,9 @@ import { Student } from './fetch/Student'
 {/* <Ref_Timer2></Ref_Timer2> */}
 {/* <Ref_Form1></Ref_Form1> */}
 {/* <Counter></Counter> */}
-<Student></Student>
+{/* <Student></Student> */}
+{/* <DynamicForm></DynamicForm> */}
+<Parent></Parent>
     </div>
   )
  }
