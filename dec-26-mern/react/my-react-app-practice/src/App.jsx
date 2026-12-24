@@ -137,8 +137,13 @@ import { Ref_Timer2 } from './ref/Ref_Timer2'
 import { Ref_Form1 } from './ref/Ref_Form1'
 import {Counter} from './customhook/Counter'
 import { Student } from './fetch/Student'
+<<<<<<< HEAD
 import { Form_Validate } from './ref/Form_Validate'
 import { Form_Validate1 } from './ref/Form_Validate1'
+=======
+import DynamicForm from './dynamicform/DynamicForm'
+import Parent from './statelift/Parent'
+>>>>>>> 281b0eac4fada533db44339413a05593f343da90
  function App(){
   return(
     <div>
@@ -160,8 +165,13 @@ import { Form_Validate1 } from './ref/Form_Validate1'
 {/* <Ref_Form1></Ref_Form1> */}
 {/* <Counter></Counter> */}
 {/* <Student></Student> */}
+<<<<<<< HEAD
 {/* <Form_Validate></Form_Validate> */}
 <Form_Validate1></Form_Validate1>
+=======
+{/* <DynamicForm></DynamicForm> */}
+<Parent></Parent>
+>>>>>>> 281b0eac4fada533db44339413a05593f343da90
     </div>
   )
  }
