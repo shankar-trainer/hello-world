@@ -1,0 +1,58 @@
+Yes, it will work, but removing the empty dependency array [] changes how often the API gets called.
+
+1. With empty dependency array []
+
+jsx
+
+useEffect(() => {
+    axios.get("http://localhost:3000/students")
+        .then((response) => {
+            setData3(response.data);
+        })
+        .catch(e => {
+            setError(e);
+        });
+}, []);
+
+- Runs only once after the component mounts.
+- API is called once (in normal production behavior).
+- Best for fetching initial data.
+
+2. Without dependency array
+
+jsx
+
+useEffect(() => {
+    axios.get("http://localhost:3000/students")
+        .then((response) => {
+            setData3(response.data);
+        })
+        .catch(e => {
+            setError(e);
+        });
+});
+
+- Runs after every render.
+- API gets called repeatedly.
+- setData3() updates state, which causes another render.
+- Another API call happens, creating an infinite request/render loop.
+
+3. With dependencies
+
+jsx
+
+useEffect(() => {
+    // API call
+}, [someValue]);
+
+- Runs after the first render.
+- Runs again whenever someValue changes.
+
+Quick comparison
+
+Dependency | When useEffect runs
+[] | Only after initial mount
+No dependency array | After every render
+[value] | On mount and when value changes
+
+My recommendation: Keep [] in your API-fetching code if you want to fetch students only when the component first loads.
