@@ -1,0 +1,17 @@
+{
+  "students": [
+    {
+      "roll": 10001,
+      "name": "ram kumar",
+      "subject": "math",
+      "id": "e8Le8xPp10Q"
+    },
+    {
+      "roll": 10002,
+      "name": "abadh kumar",
+      "subject": "math",
+      "id": "WqQXI9QGWIw"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

@@ -1,0 +1,111 @@
+in App.jsx 
+
+<AgeComponent></AgeComponent>
+
+then error
+
+
+The error occurs because your AgeComponent is accessing AgeContext without being wrapped inside AgeProvider.
+Your context and provider code are correct. You just need to wrap the component with AgeProvider in App.jsx.
+
+
+1. AgeContext.jsx
+
+jsx
+
+import { createContext } from "react";
+
+export const AgeContext = createContext();
+
+2. AgeProvider.jsx
+
+jsx
+
+import { useState } from "react";
+import { AgeContext } from "./AgeContext";
+
+export const AgeProvider = ({ children }) => {
+  const [age, setAge] = useState(30);
+
+  return (
+    <AgeContext.Provider value={{ age, setAge }}>
+      {children}
+    </AgeContext.Provider>
+  );
+};
+
+3. AgeComponent.jsx
+
+jsx
+
+import { useContext } from "react";
+import { AgeContext } from "./AgeContext";
+
+export const AgeComponent = () => {
+  const { age, setAge } = useContext(AgeContext);
+
+  const increaseAge = () => {
+    setAge(age + 1);
+  };
+
+  return (
+    <div>
+      <h1>My age is {age} years old</h1>
+      <button onClick={increaseAge}>Increase Age</button>
+    </div>
+  );
+};
+
+4. App.jsx (Important)
+
+This is where you are most likely making the mistake.
+
+jsx
+
+import { AgeProvider } from "./AgeProvider";
+import { AgeComponent } from "./AgeComponent";
+
+function App() {
+  return (
+    <AgeProvider>
+      <AgeComponent />
+    </AgeProvider>
+  );
+}
+
+export default App;
+
+Why does this error happen?
+
+When you write:
+
+jsx
+
+const { age, setAge } = useContext(AgeContext);
+
+React looks for the nearest AgeContext.Provider above AgeComponent in the component tree.
+
+- If it finds the provider, it receives { age, setAge }.
+- If it doesn't find the provider, createContext() returns undefined as its default value.
+
+Therefore, destructuring age from undefined causes:
+
+text
+
+Uncaught TypeError:
+Cannot destructure property 'age' of 'useContext(...)' as it is undefined.
+
+Component structure
+
+Your component tree should look like this:
+
+text
+
+App
+ └── AgeProvider
+      └── AgeContext.Provider
+           └── AgeComponent
+
+Remember: Any component that uses useContext(AgeContext) must be rendered inside the corresponding AgeContext.Provider.
+
+Your initial age will be 30, and clicking Increase Age will increase it by 1.
