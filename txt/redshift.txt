@@ -1,5 +1,9 @@
-reduce brightness
+lue light filter without dimming
+ 
+redshift -P -O 4000 -b 1.0
 
+--------------------------------------------
+reduce brightness
 
 Great! Use these Redshift settings:
 
