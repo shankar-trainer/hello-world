@@ -1,0 +1,122 @@
+For a very clean, modern, dark Bodhi Linux desktop, I recommend Moksha Arc Dark + Papirus icons.
+
+Bodhi Linux 4.1.0 Released with New Moksha "Arc Dark" Theme, Linux Kernel 4.8 - Softpedia
+
+news.softpedia.com (https://news.softpedia.com/news/bodhi-linux-4-1-0-released-with-new-moksha-arc-dark-theme-linux-kernel-4-8-512336.shtml?utm_source=chatgpt.com)
+
+RecommendedMoksha Arc Dark
+
+- Dark menus and desktop appearance.
+- Clean window borders.
+- Modern Papirus icons.
+
+1. Install dark theme
+
+Open Terminal:
+
+bash
+
+sudo apt update
+sudo apt install bodhi-theme-moksha-arc-dark papirus-icon-theme
+
+2. Apply the theme
+
+1. Press Super + Space.
+2. Type theme.
+3. Open Theme Selector.
+4. Select System.
+5. Choose Arc Dark.
+6. Click Apply.
+
+3. Apply Papirus icons
+
+Open:
+
+Main Menu → Settings → Settings Panel → Look → Application Theme
+
+Select the Icons tab and choose Papirus.
+
+4. Make application windows dark
+
+In Application Theme, select a dark GTK theme if available.
+
+Bodhi uses separate Moksha and GTK themes, so both need configuring.
+
+Bodhi Linux
+
++1
+
+More themes: Bodhi Linux Theme AppCenter (https://www.bodhilinux.com/softwaregroup/themes/?utm_source=chatgpt.com).
+
+One question: Which appearance do you prefer?
+
+- A. Pure black AMOLED-style theme
+- B. Elegant dark grey theme (Arc Dark)
+- C. Minimal white theme (clean macOS style)
+
+-------
+
+
+You can install Windows 7-style themes on Bodhi Linux to make your desktop look like Windows 7, including the Start menu, taskbar, icons, window borders, and wallpaper.
+
+Bodhi Linux uses the Moksha desktop environment, so you need themes compatible with Moksha/Enlightenment (E17).
+
+Windows 7 theme setup
+
+You can customize these parts:
+
+- Window theme: Windows 7 Aero-style borders.
+- Icons: Windows 7-style icons.
+- Panel: Windows 7-style taskbar.
+- Menu: Windows 7-style Start menu.
+- Wallpaper: Windows 7 default wallpaper.
+
+1. Install Windows 7 theme
+
+Open Terminal and run:
+
+bash
+
+sudo apt update
+sudo apt install bodhi-theme-moksha-seven
+
+This installs Bodhi's Seven Theme, designed to give Moksha a Windows 7-inspired appearance.
+
+Bodhi Linux
+
++1
+
+2. Apply the theme
+
+1. Press Super + Space.
+2. Type theme and press Enter.
+3. Select System.
+4. Find Seven.
+5. Click Apply.
+
+Bodhi Linux
+
++1
+
+3. Download the theme
+
+- Bodhi Seven Theme (https://www.bodhilinux.com/a/seven-theme/?utm_source=chatgpt.com)
+- Seven Theme GitHub (https://github.com/JeffHoogland/MokshaSeven?utm_source=chatgpt.com)
+
+4. Make it look more like Windows 7
+
+Microsoft Windows 7
+
+Windows 7 - BetaWiki
+
+Windows 7 – ISG D-HEST | ETH Zurich
+
+Windows Aero (Windows 7 only) – Legacy Helpdesk
+
+One question: Which look do you want?
+
+1. Windows 7 full Aero look (Start menu, taskbar, icons, glass windows).
+2. Windows 7 basic look (simple, lightweight).
+3. Windows 7 Ultimate look (as close to original Windows 7 as possible).
+
+I can guide you through the complete setup on Bodhi Linux.
