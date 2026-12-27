@@ -1,0 +1,133 @@
+Yes! 2000K is warmer and more reddish than 2500K.
+
+Try:
+
+bash
+
+redshift -P -O 2000
+
+- 4000K – Mild warm
+- 2500K – Very warm
+- 2000K – Extremely warm
+- 1500K – Deep orange/red
+
+Note: Lower Kelvin means less blue light, not necessarily lower screen brightness.
+
+
+For Redshift, lower Kelvin = warmer / more reddish screen.
+
+- 6500K – Normal
+- 5000K – Slightly warm
+- 4000K – Warm
+- 3500K – Very warm
+- 2500K – Extremely warm
+
+Try the darkest-looking warm setting:
+
+bash
+
+redshift -P -O 2500
+
+To restore normal:
+
+bash
+
+redshift -x
+
+Note: Redshift makes the screen warmer, not actually darker or black.
+
+
+
+redshift -O 3500
+redshift -P -O 4000
+
+
+Bodhi Linux uses the Moksha desktop. You can reduce brightness and enable a warm Night Light effect using two separate methods.
+
+1. Decrease screen brightness
+
+Bodhi has a built-in Backlight setting.
+
+1. Open Main Menu.
+2. Go to Settings → Settings Panel.
+3. Select Screen.
+4. Open Backlight.
+5. Reduce the brightness.
+
+You can also try your keyboard's brightness-down key (Fn + brightness-down).
+
+This is documented in the Bodhi Moksha Settings Guide (https://www.bodhilinux.com/w/enlightenment-settings-a-dialog-box-roadmap/?utm_source=chatgpt.com).
+
+2. Enable Night Mode (Redshift)
+
+RecommendedRedshift makes your screen warmer (yellow/orange), reducing blue light at night.
+
+Install it:
+
+bash
+
+sudo apt update
+sudo apt install redshift redshift-gtk
+
+Start Night Mode manually:
+redshift -O 3500
+ 
+
+To turn it off:
+
+bash
+
+redshift -x
+
+Temperature guide:
+
+Temperature | Appearance
+6500K | Normal screen
+4500K | Slightly warm
+3500K | Warm night mode
+2800K | Very warm
+
+3. Automatically enable Night Mode
+
+Run:
+
+bash
+
+redshift-gtk
+
+This provides a system tray icon for controlling Redshift.
+
+You can configure automatic sunrise/sunset adjustment using a configuration file:
+
+bash
+
+mkdir -p ~/.config
+nano ~/.config/redshift.conf
+
+Paste:
+
+ini
+
+[redshift]
+temp-day=6500
+temp-night=3500
+transition=1
+
+[manual]
+lat=25.3
+lon=82.9
+
+Replace latitude and longitude with your location if necessary.
+
+Save with Ctrl+O, Enter, then Ctrl+X.
+
+Redshift documentation: Redshift project (https://github.com/sharpbracket/redshift?utm_source=chatgpt.com).
+
+One important question
+
+Are you using the external monitor that you mentioned earlier?
+
+- Laptop screen: Brightness can usually be reduced through Backlight.
+- External HDMI monitor: Linux brightness controls may not work. You may need the monitor's physical buttons or DDC/CI software such as ddcutil.
+
+If you tell me whether it's a laptop screen or external HDMI monitor, I can show you how to control its brightness properly.
