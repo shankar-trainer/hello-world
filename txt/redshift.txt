@@ -1,3 +1,23 @@
+reduce brightness
+
+
+Great! Use these Redshift settings:
+
+bash
+
+redshift -O 5000 -b 1.0:1.0 -g 1.0:1.0:1.0
+
+- 5000 = warm color temperature.
+- -b 1.0:1.0 = full brightness, no dimming.
+- -g 1.0:1.0:1.0 = normal gamma.
+
+To reduce blue light further, try 4500 or 4000 while keeping brightness at 1.0.
+
+Note: Redshift changes screen color temperature, not physical brightness.
+
+
+--------------------------
+
 Yes! 2000K is warmer and more reddish than 2500K.
 
 Try:
