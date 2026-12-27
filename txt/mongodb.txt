@@ -1,0 +1,91 @@
+
+Perfect! Your Dell Vostro is compatible with MongoDB 8.0 Community Edition.
+
+Your system details:
+
+Linux: Bodhi Linux (Ubuntu 22.04 LTS)
+
+Ubuntu codename: jammy
+
+Architecture: x86_64
+
+MongoDB: 8.0
+
+Let's install it using the official MongoDB repository.
+
+Step 1: Install prerequisites
+
+Copy and run:
+
+bash
+sudo apt update
+sudo apt install -y curl gnupg
+Step 2: Add MongoDB security key
+bash
+curl -fsSL https://pgp.mongodb.com/server-8.0.asc | sudo gpg --dearmor -o /usr/share/keyrings/mongodb-server-8.0.gpg
+Step 3: Add MongoDB repository
+bash
+echo "deb [ arch=amd64 signed-by=/usr/share/keyrings/mongodb-server-8.0.gpg ] https://repo.mongodb.org/apt/ubuntu jammy/mongodb-org/8.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-8.0.list
+Step 4: Install MongoDB
+bash
+sudo apt update
+sudo apt install -y mongodb-org
+
+Wait until installation completes.
+
+Step 5: Start MongoDB server
+bash
+sudo systemctl start mongod
+
+Enable automatic startup:
+
+bash
+sudo systemctl enable mongod
+
+Check whether MongoDB is running:
+
+bash
+sudo systemctl status mongod
+Expected result: active (running)
+Step 6: Open MongoDB Shell
+bash
+mongosh
+
+You should see a MongoDB shell prompt.
+
+Try these commands:
+
+javascript
+show dbs
+
+use college
+
+db.students.insertOne({
+    name: "Rahul",
+    course: "Computer Science",
+    age: 22
+})
+
+db.students.find()
+
+To exit:
+
+javascript
+exit
+Step 7: Verify MongoDB version
+bash
+mongod --version
+mongosh --version
+
+If you encounter an error
+
+Run:
+
+bash
+sudo systemctl status mongod
+
+And share the output with me.
+
+Official documentation: MongoDB 8.0 installation on Ubuntu.
+
+Once installed, I can also help you install MongoDB Compass (GUI) so you can manage databases visually instead of using only the terminal.
