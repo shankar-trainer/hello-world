@@ -1,12 +1,15 @@
+import { AddUsers } from "./axios/AddUsers"
+import { SearchUsers } from "./axios/SearchUsers"
+import { StudentGetAll } from "./axios/StudentGetAll"
 import { AgeComponent } from "./context/age/AgeComponent"
 import { AgeProvider } from "./context/age/AgeProvider"
 import Profile1 from "./context/context1/Profile1"
 import Profile2 from "./context/context1/Profile2"
 import { UserContext } from "./context/context1/UserContext"
 import UserProvider from "./context/context1/UserProvider"
-import  AddEmployees  from "./context/employeecontext/AddEmployees"
+import AddEmployees from "./context/employeecontext/AddEmployees"
 import { EmployeeProvider } from "./context/employeecontext/EmployeeContext"
-import  EmployeeList  from "./context/employeecontext/EmployeeList"
+import EmployeeList from "./context/employeecontext/EmployeeList"
 //import { EmployeeProvider } from './employeecontext/EmployeeContext';
 
 import { Book } from "./context/example1/Book"
@@ -17,6 +20,8 @@ import { MyFruit } from "./context/fruit/MyFruit"
 import { UserComponent } from "./context/usercontext/UserComponent"
 //import { UserProvider } from "./context/usercontext/UserProvider"
 import { UserDisplay } from "./context/usercontext/UserDisplay"
+import { Student_Add } from "./fetch/Student_Add"
+import { Student_Search } from "./fetch/Student_Search"
 import { Students } from "./fetch/Students"
 import { Students_axios } from "./fetch/Students_axios"
 import { Timer1 } from "./ref/Timer1"
@@ -71,10 +76,11 @@ export const App = () => {
         <Book></Book>
       </BookContext.Provider> */}
 
-      <EmployeeProvider>
+      {/* <EmployeeProvider>
         <AddEmployees></AddEmployees>
         <EmployeeList></EmployeeList>
-      </EmployeeProvider>
+      </EmployeeProvider> */}
+
       {/*     
         <UserProvider>
           <div className="col-6">
@@ -84,6 +90,13 @@ export const App = () => {
             <UserDisplay />
           </div>
         </UserProvider> */}
+
+      {/* <Student_Add></Student_Add> */}
+      {/* <Student_Search></Student_Search> */}
+      {/* <StudentGetAll></StudentGetAll> */}
+      {/* <AddUsers></AddUsers> */}
+
+<SearchUsers></SearchUsers>
 
     </div>
   )
