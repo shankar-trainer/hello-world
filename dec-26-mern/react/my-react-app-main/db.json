@@ -1,0 +1,41 @@
+{
+  "students": [
+    {
+      "roll": 100001,
+      "name": "smita verma",
+      "subject": "math",
+      "id": "FvufFg16Jew"
+    },
+    {
+      "roll": 100002,
+      "name": "geeta verma",
+      "subject": "english",
+      "id": "mHDkyGEZRmU"
+    },
+    {
+      "roll": "123",
+      "name": "sures parbhu",
+      "subject": "hindi",
+      "id": "mreEF_cX7WI"
+    },
+    {
+      "roll": "8",
+      "name": "suman ganguli",
+      "subject": "bengali",
+      "id": "d5tJ2a_91kE"
+    },
+    {
+      "roll": "8",
+      "name": "suman ganguli",
+      "subject": "bengali",
+      "id": "2ts4z-38gJw"
+    },
+    {
+      "roll": "8",
+      "name": "suman ganguli",
+      "subject": "bengali",
+      "id": "ai02XmJS_5U"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

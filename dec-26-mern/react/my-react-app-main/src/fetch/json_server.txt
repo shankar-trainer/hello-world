@@ -1,0 +1,23 @@
+in terminal 
+npm i json-server
+
+create db.json in root 
+{
+  "students": [
+    {
+      "id": 100001,
+      "name": "smita verma",
+      "subject": "math"
+    },
+    {
+      "id": 100002,
+      "name": "geeta verma",
+      "subject": "english"
+    }
+  ]    
+}
+terminal 
+npx json-server db.json   
+start with port 3000
+ browser
+http://localhost:3000/students
