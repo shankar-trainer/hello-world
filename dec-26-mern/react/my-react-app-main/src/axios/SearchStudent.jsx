@@ -1,24 +1,26 @@
 import axios from "axios"
 import { useState } from "react"
+import { useNavigate } from "react-router"
 
-export const  SearchStudent=()=>{
-const [roll,setRoll]=useState()
-const [status,setStatus]=useState(false)
-const [student,setStudent]=useState()
-const [error,setError]=useState()
+export const SearchStudent = () => {
+    const [roll, setRoll] = useState()
+    const [status, setStatus] = useState(false)
+    const [student, setStudent] = useState()
+    const [error, setError] = useState()
+    const navigate = useNavigate()
 
     async function search(roll) {
         try {
-            
-            const response = await axios.get("http://localhost:3000/students?roll="+roll)
 
-            const data = await response.data
+            const response = await axios.get("http://localhost:3000/students?roll=" + roll)
 
-            if(data.length>0){
-              setStatus(true)
-              setStudent(data)
+            const data =  response.data
+
+            if (data.length > 0) {
+                setStatus(true)
+                setStudent(data)
             }
-            
+
             else {
                 setStatus(false)
                 setStudent()
@@ -29,10 +31,10 @@ const [error,setError]=useState()
             setError('unable to fetch record ' + error)
         }
     }
-     const submit=async(e)=>{
+    const submit = async (e) => {
         e.preventDefault();
-        search(roll)  
-     }
+        search(roll)
+    }
 
     return (
         <div className="container">
@@ -45,44 +47,60 @@ const [error,setError]=useState()
                     <input className="col"
                         type="number"
                         value={roll}
-                        onChange={(e) => 
+                        onChange={(e) =>
                             setRoll(e.target.value)
                         }
                     />
                 </div>
 
-                <div className="row">
-                    <button type="submit" className="col-md-4 btn btn-success">
+                <div className="row mt-3">
+                    <button type="submit" className="col-md-3 btn btn-success">
                         Search Record
                     </button>
-                </div>
 
+                    <input type="button" onClick={
+                        () => {
+                            navigate('/all')
+                        }
+                    } value="all students"
+                    className="col-md-3  ms-2 btn btn-success"
+                    >
+                    </input>
+                    <input type="button" onClick={
+                        () => {
+                            naivgate('/add')
+                        }
+                    } value="add students"
+                    className="col-md-3  ms-2 btn btn-success"
+                    >
+                    </input>
+                </div>
             </form>
             {
-                status && 
+                status &&
                 JSON.stringify(student)
             }
 
             {
-                status && student.map((s)=>{
+                status && student.map((s) => 
 
                     <div>
-                   <hr></hr>
-                   <ul>
-                     <li>{s.roll}</li>
-                     <li>{s.name}</li>
-                     <li>{s.subject}</li>
-                   </ul>
-                </div>
+                        <hr></hr>
+                        <ul style={{"display":"block","listStyleType":"none"}}>
+                            <li>{s.roll}</li>
+                            <li>{s.name}</li>
+                            <li>{s.subject}</li>
+                        </ul>
+                    </div>
 
-                })
-                
+                )
+
             }
 
             {
                 error
             }
-            </div>
+        </div>
 
- )
+    )
 }

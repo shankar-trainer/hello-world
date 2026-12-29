@@ -137,10 +137,14 @@ import MyCounter from './person/MyCounter'
 import { Person } from './person/Person'
 import { Counter1 } from './ref/Counter1'
 import User from './user/user'
+import { FruitContext } from './context/FruitContext'
+import { Fruit } from './context/Fruit'
+import { MyCounter1 } from './CustomHook/MyCounter1'
+import { TestToggle } from './CustomHook/TestToggle'
 
 function App() {
   return (
-    <div>
+    <div className='container'>
       {/* <h1>hello World...</h1>
       <User></User> */}
       {/* <Employee></Employee> */}
@@ -160,33 +164,72 @@ function App() {
       {/* <AddStudentData></AddStudentData> */}
       {/* <SearchStudent></SearchStudent> */}
 
+      {/* on terminal npm install react-router */}
       <nav className='nav navbar-dark bg-light'>
         <NavLink to='/add'>
           Add Student
         </NavLink>
-        <NavLink to='/search'>
+        <NavLink to='/search' className="ms-2">
           Search Student
         </NavLink>
-        <NavLink to='/all'>
+        <NavLink to='/all' className="ms-2">
           All Student
         </NavLink>
-        <NavLink to='/cform'>
+        <NavLink to='/cform' className="ms-2">
           Customer Form
+        </NavLink>
+
+        <NavLink to='/cform1' className="ms-2">
+          Customer Form
+        </NavLink>
+
+        <NavLink to='/cform1' className="ms-2">
+          Customer Form
+        </NavLink>
+
+        <NavLink to='/fruit' className="ms-2">
+          MyFruit
+        </NavLink>
+
+        <NavLink to='/count' className="ms-2">
+          MyCounter
+        </NavLink>
+
+        <NavLink to='/toggle' className="ms-2">
+          Toggle
         </NavLink>
       </nav>
 
       <Routes>
-        <Route path='/add' element={AddStudentData}>
+        <Route path='/toggle'
+          element={<TestToggle></TestToggle>}>
         </Route>
-        <Route path='/all' element={AllStudentData}>
+        <Route path='/count'
+          element={<MyCounter1></MyCounter1>}>
         </Route>
-        <Route path='/search' element={SearchStudent}>
+
+        <Route path='/fruit' element=
+          {<FruitContext.Provider value="orange">
+            <Fruit></Fruit>
+          </FruitContext.Provider>}>
         </Route>
-        <Route path='/cform' element={CustomerForm}>
+
+        <Route path='/' element={<AllStudentData></AllStudentData>}>
         </Route>
+        <Route path='/add' element={<AddStudentData></AddStudentData>}>
+        </Route>
+        <Route path='/all' element={<AllStudentData></AllStudentData>}>
+        </Route>
+        <Route path='/search' element={<SearchStudent></SearchStudent>}>
+        </Route>
+        <Route path='/cform/:cid' element={<CustomerForm></CustomerForm>}>
+        </Route>
+
+        <Route path='/cform1' element={<CustomerForm></CustomerForm>}>
+        </Route>
+
+
       </Routes>
-
-
     </div>
   )
 }

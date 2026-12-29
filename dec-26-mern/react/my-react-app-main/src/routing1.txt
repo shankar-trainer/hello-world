@@ -1,0 +1,195 @@
+If you are using react-router-dom version 6, import NavLink, Route, Routes, and BrowserRouter from react-router-dom instead.
+
+Your React code is mostly correct, but there is one important mistake in your React Router configuration.
+
+1. Correct the element prop
+
+You have written:
+
+jsx
+
+<Route path='/add' element={AddStudentData}></Route>
+<Route path='/all' element={AllStudentData}></Route>
+<Route path='/search' element={SearchStudent}></Route>
+<Route path='/cform' element={CustomerForm}></Route>
+
+In React Router, the element prop expects a JSX element, not a component reference.
+
+Correct code:
+
+jsx
+
+<Routes>
+  <Route path='/add' element={<AddStudentData />} />
+  <Route path='/all' element={<AllStudentData />} />
+  <Route path='/search' element={<SearchStudent />} />
+  <Route path='/cform' element={<CustomerForm />} />
+</Routes>
+
+2. Complete corrected App.jsx
+
+jsx
+
+import { NavLink, Route, Routes } from 'react-router'
+
+import { AddStudentData } from './axios/AddStudentData'
+import { AllStudentData } from './axios/AllStudentsData'
+import { SearchStudent } from './axios/SearchStudent'
+import { CustomerForm } from './form/CustomerForm'
+
+function App() {
+  return (
+    <div>
+      <nav className="nav navbar-dark bg-light">
+
+        <NavLink to="/add">
+          Add Student
+        </NavLink>
+
+        <NavLink to="/search">
+          Search Student
+        </NavLink>
+
+        <NavLink to="/all">
+          All Student
+        </NavLink>
+
+        <NavLink to="/cform">
+          Customer Form
+        </NavLink>
+
+      </nav>
+
+      <Routes>
+        <Route path="/add" element={<AddStudentData />} />
+
+        <Route path="/all" element={<AllStudentData />} />
+
+        <Route path="/search" element={<SearchStudent />} />
+
+        <Route path="/cform" element={<CustomerForm />} />
+
+      </Routes>
+    </div>
+  )
+}
+
+export default App
+
+3. Important: Check BrowserRouter
+
+In your main.jsx, make sure you have wrapped the App component inside BrowserRouter.
+
+jsx
+
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { BrowserRouter } from 'react-router'
+import App from './App.jsx'
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
+  </StrictMode>
+)
+
+If you are using react-router-dom version 6, import NavLink, Route, Routes, and BrowserRouter from react-router-dom instead.
+
+Main correction: Use element={<ComponentName />} instead of element={ComponentName}.
+
+
+
+===========
+
+If your React application is showing a blank page (no output), let's troubleshoot it.
+
+1. Check main.jsx
+Make sure your App component is wrapped inside BrowserRouter.
+
+
+jsx
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import { BrowserRouter } from 'react-router'
+import App from './App.jsx'
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <BrowserRouter>
+    <App />
+  </BrowserRouter>
+)
+
+====================
+
+BrowserRouter is used in React Router to enable navigation between different pages without reloading the browser.
+
+1. Import BrowserRouter
+
+In your main.jsx file:
+
+jsx
+
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import { BrowserRouter } from 'react-router-dom'
+import App from './App.jsx'
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <BrowserRouter>
+    <App />
+  </BrowserRouter>
+)
+
+2. Use it in App.jsx
+
+Your existing code can remain almost the same:
+
+jsx
+
+import { NavLink, Routes, Route } from 'react-router-dom'
+
+function App() {
+  return (
+    <div>
+      <nav>
+        <NavLink to="/add">Add Student</NavLink>
+        <NavLink to="/search">Search Student</NavLink>
+        <NavLink to="/all">All Student</NavLink>
+        <NavLink to="/cform">Customer Form</NavLink>
+      </nav>
+
+      <Routes>
+        <Route path="/add" element={<AddStudentData />} />
+        <Route path="/search" element={<SearchStudent />} />
+        <Route path="/all" element={<AllStudentData />} />
+        <Route path="/cform" element={<CustomerForm />} />
+      </Routes>
+    </div>
+  )
+}
+
+export default App
+
+3. Important difference
+
+Component | Purpose
+BrowserRouter | Enables routing
+Routes | Contains all routes
+Route | Defines a page and its URL
+NavLink | Navigates between pages
+
+Important: Use the same package for all router imports:
+
+jsx
+
+import { BrowserRouter, Routes, Route, NavLink } from 'react-router-dom'
+
+Install it if necessary:
+
+bash
+
+npm install react-router-dom
+
+This should resolve the missing router context if that was causing your blank screen.

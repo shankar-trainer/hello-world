@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { useParams } from "react-router"
 
 export const CustomerForm = () => {
 
@@ -10,6 +11,8 @@ export const CustomerForm = () => {
     const [name_err, setName_Err] = useState('')
     const [salary_err, setSalary_Err] = useState(0)
     const [status, setStatus] = useState("hidden")
+    const {cid} =useParams()
+    //http://localhost:5173/cform/10001
 
     const onNameChange = (e) => {
         var name1 = e.target.value
@@ -48,6 +51,7 @@ export const CustomerForm = () => {
 
     return (
         <div className="container">
+            customer id {cid}
             <form className="bg-info p-5 w-75 m-5">
                 <div className="row">
                     <label className="col-md-4">Enter Id(10000-50000)</label>
