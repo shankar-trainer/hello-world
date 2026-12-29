@@ -24,6 +24,8 @@ import { Student_Add } from "./fetch/Student_Add"
 import { Student_Search } from "./fetch/Student_Search"
 import { Students } from "./fetch/Students"
 import { Students_axios } from "./fetch/Students_axios"
+import { Counter } from "./hook/custom_hook/Counter"
+import MemoApp from "./memo/MemoApp"
 import { Timer1 } from "./ref/Timer1"
 import { Timer2 } from "./ref/Timer2"
 
@@ -96,8 +98,9 @@ export const App = () => {
       {/* <StudentGetAll></StudentGetAll> */}
       {/* <AddUsers></AddUsers> */}
 
-<SearchUsers></SearchUsers>
-
+{/* <SearchUsers></SearchUsers>
+<Counter></Counter> */}
+<MemoApp></MemoApp>
     </div>
   )
 }
