@@ -1,0 +1,31 @@
+Good. Now let's try adding 1360×768 at 60 Hz.
+
+Run these three commands one by one.
+
+1. Create the new mode
+
+bash
+
+xrandr --newmode "1360x768_60.00" 84.75 1360 1432 1568 1776 768 771 781 798 -hsync +vsync
+
+2. Add it to DP-1
+
+bash
+
+xrandr --addmode DP-1 "1360x768_60.00"
+
+3. Apply it
+
+bash
+
+xrandr --output DP-1 --mode "1360x768_60.00"
+
+Expected result
+
+1360 × 768
+
+60 Hz · 16:9 widescreen
+
+If you get an error at any step, copy the exact error here.
+
+Important: If the TV shows a blank screen or Out of Range, wait for the previous resolution to return.
