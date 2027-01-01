@@ -1,3 +1,278 @@
+
+# configure enviroment variable in nodejs
+
+In Node.js, you can configure and access environment variables using process.env.
+
+There are two common ways to configure environment variables.
+
+1. Using a .env file (Recommended)
+
+Step 1: Install dotenv
+
+bash
+
+npm install dotenv
+
+Step 2: Create a .env file in your project root.
+
+env
+
+PORT=3000
+NODE_ENV=development
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=secret123
+JWT_SECRET=my_secret_key
+
+Step 3: Load environment variables
+
+In your main Node.js file (server.js or index.js):
+
+javascript
+
+require('dotenv').config();
+
+const port = process.env.PORT;
+const environment = process.env.NODE_ENV;
+
+console.log('Port:', port);
+console.log('Environment:', environment);
+
+For ES modules (import syntax):
+
+javascript
+
+import dotenv from 'dotenv';
+
+dotenv.config();
+
+const port = process.env.PORT;
+
+console.log(port);
+
+Step 4: Add .env to .gitignore
+
+gitignore
+
+.env
+
+This prevents sensitive credentials from being committed to Git.
+
+2. Configure environment variables directly
+
+You can also set environment variables from your terminal.
+
+Windows (CMD):
+
+cmd
+
+set PORT=3000
+node server.js
+
+Windows (PowerShell):
+
+powershell
+
+$env:PORT="3000"
+node server.js
+
+Linux / macOS:
+
+bash
+
+PORT=3000 node server.js
+
+3. Using Node.js built-in environment file support
+
+Node.js also supports .env files without installing dotenv.
+
+bash
+
+node --env-file=.env server.js
+
+Then access variables normally:
+
+javascript
+
+console.log(process.env.PORT);
+console.log(process.env.DB_HOST);
+
+Recommended project structure
+
+text
+
+my-node-project/
+│
+├── src/
+│   └── server.js
+│
+├── .env
+├── .gitignore
+└── package.json
+
+My recommendation: Use .env with dotenv for most Node.js applications. For newer Node.js versions, the built-in --env-file option is also a good choice.
+
+---
+
+
+    
+---
+# express set config files
+
+Express.js configuration files are used to manage application settings such as environment variables, database connections, ports, middleware, and API settings.
+
+1. Recommended Express project structure
+
+text
+
+express-app/
+│
+├── config/
+│   ├── database.js
+│   ├── app.js
+│   └── environment.js
+│
+├── controllers/
+├── routes/
+├── models/
+├── middleware/
+│
+├── .env
+├── .env.example
+├── .gitignore
+├── server.js
+└── package.json
+
+2. Configuration files
+
+config/environment.js
+
+Loads environment variables.
+
+javascript
+
+require("dotenv").config();
+
+module.exports = {
+    PORT: process.env.PORT || 3000,
+    NODE_ENV: process.env.NODE_ENV || "development",
+    JWT_SECRET: process.env.JWT_SECRET,
+};
+
+config/database.js
+
+Example MongoDB configuration using Mongoose.
+
+javascript
+
+const mongoose = require("mongoose");
+
+const connectDB = async () => {
+    try {
+        await mongoose.connect(process.env.MONGO_URI);
+
+        console.log("MongoDB connected successfully");
+    } catch (error) {
+        console.error("Database connection failed:", error.message);
+        process.exit(1);
+    }
+};
+
+module.exports = connectDB;
+
+config/app.js
+
+Express application configuration.
+
+javascript
+
+const express = require("express");
+const cors = require("cors");
+const helmet = require("helmet");
+
+const app = express();
+
+app.use(helmet());
+app.use(cors());
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+module.exports = app;
+
+3. Environment file
+
+.env
+
+env
+
+PORT=5000
+NODE_ENV=development
+
+MONGO_URI=mongodb://127.0.0.1:27017/myapp
+
+JWT_SECRET=your_secret_key
+
+.env.example
+
+env
+
+PORT=
+NODE_ENV=
+
+MONGO_URI=
+
+JWT_SECRET=
+
+.gitignore
+
+gitignore
+
+node_modules/
+.env
+dist/
+coverage/
+
+4. Main server file
+
+server.js
+
+javascript
+
+const app = require("./config/app");
+const config = require("./config/environment");
+const connectDB = require("./config/database");
+
+const startServer = async () => {
+    await connectDB();
+
+    app.listen(config.PORT, () => {
+        console.log(`Server running on port ${config.PORT}`);
+    });
+};
+
+startServer();
+
+5. Install dependencies
+
+bash
+
+npm install express dotenv mongoose cors helmet
+
+6. Configuration file responsibilities
+
+File | Responsibility
+config/app.js | Express middleware configuration
+config/database.js | Database connection
+config/environment.js | Environment variables
+.env | Private application settings
+.env.example | Environment variable template
+.gitignore | Excludes sensitive files
+server.js | Starts the application
+
+Recommendation: Keep configuration separate from business logic. This makes an Express application easier to maintain, test, and deploy across development, staging, and production environments.
+
+---
+
 Below is a practical guide to configuring environment variables, debugging API requests in Postman, and sanitizing inputs in a React + Node.js application.
 
 1. Configure environment variables
@@ -513,3 +788,6 @@ config/environment.js | Environment variables
 server.js | Starts the application
 
 Recommendation: Keep configuration separate from business logic. This makes an Express application easier to maintain, test, and deploy across development, staging, and production environments.
+
+
+---
