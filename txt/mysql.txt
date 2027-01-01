@@ -1,82 +1,99 @@
-Run sudo mysql to log in as root.
+You can install MySQL Server on Bodhi Linux using the Terminal. Bodhi Linux is Ubuntu-based, so you can use APT.
 
+Step 1: Update Bodhi Linux
 
-ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'mysql';
-EXIT;
+Open Terminal and run:
 
-disable mysql from autosert using service 
+bash
 
-sudo systemctl disable mysql
+sudo apt update
+sudo apt upgrade -y
 
-Verify the change. Check that the startup state is set to disabled:bash
-systemctl is-enabled mysql
+Step 2: Install MySQL Server
 
+bash
 
-sudo systemctl stop mysql
-sudo systemctl start mysql
+sudo apt install mysql-server -y
 
-change password 
+This installs the MySQL server and client packages.
 
-ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'your_password';
-EXIT;
+Ubuntu Server documentation
 
- mysql -u root -p
++1
 
+Step 3: Start MySQL
 
+bash
 
+sudo service mysql start
 
+Check whether it is running:
 
-To install and configure MySQL on Ubuntu, install the mysql-server package via APT, run the built-in security script, and create a dedicated non-root user for daily database operations.
+bash
 
-1. Install MySQL Server
+sudo service mysql status
 
-Update your local package index and install the server package from the default Ubuntu repositories:
-	sudo apt update
-	sudo apt install mysql-server
+Step 4: Open MySQL
 
-Once installed, the service starts automatically. Verify that it is active and running:
+bash
 
-sudo systemctl status mysql
-Use code with caution.
+sudo mysql
 
-2. Secure the Installation
+You should see the MySQL prompt:
 
-On Ubuntu systems running MySQL 8.0 and later, the root user authenticates via the auth_socket plugin by default. 
-To avoid a known loop error during setup, configure a password for the root account before running the security script:
+sql
 
-1. Open the MySQL prompt. Run sudo mysql to log in as root.
-2. Set a root password. Execute the following SQL command, replacing your_password with a strong password:sql
+mysql>
 
-ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'your_password';
-EXIT;
-Use code with caution.
+Step 5: Test MySQL
 
+Run:
 
-3. Run the security script. Launch the interactive hardening tool and follow the prompts to configure password validation, remove anonymous users, disable remote root login, and delete the test database:bash
+sql
+
+SHOW DATABASES;
+
+To exit:
+
+sql
+
+exit;
+
+Step 6: Create a database
+
+Open MySQL again:
+
+bash
+
+sudo mysql
+
+Then execute:
+
+sql
+
+CREATE DATABASE mydatabase;
+SHOW DATABASES;
+
+Step 7: Secure MySQL
+
+Run:
+
+bash
 
 sudo mysql_secure_installation
 
-Use code with caution.
+Follow the security prompts.
 
-(Note: After running the security script, you can switch the root user back to auth_socket authentication if you prefer logging in with sudo mysql without a password.)
+One question
 
-3. Create a Dedicated User
+What do you want to install?
 
-For better security, avoid using the root account for application connections or daily queries. Log back into MySQL (mysql -u root -p) and create a dedicated user:
-sql
-	CREATE USER 'username'@'localhost' IDENTIFIED BY 'password';
-	GRANT ALL PRIVILEGES ON *.* TO 'username'@'localhost' WITH GRANT OPTION;
-	FLUSH PRIVILEGES;
-	EXIT;
-Use code with caution.
+server MySQL Server + command-line client
 
-	• Local vs. Remote Access. Using 'localhost' restricts the user to local connections. Replace 'localhost' with '%' or a specific IP address if the user needs to connect remotely.
-	• Permissions. Replace *.* with database_name.* to restrict the user to a single database instead of granting global access.
+MySQL Server + MySQL Workbench (GUI)
 
-4. Basic Server Configuration (Optional)
+XAMPP (Apache + PHP + MySQL/MariaDB)
 
-• Configuration File. Primary settings are located in /etc/mysql/my.cnf and /etc/mysql/mysql.conf.d/mysqld.cnf.
-• Remote Connections. By default, MySQL listens only on 127.0.0.1 (port 3306). To allow external connections, change the bind-address directive in mysqld.cnf to your server's IP address or 0.0.0.0, then restart the service with sudo systemctl restart mysql.
-• Graphical Management. If you prefer a visual interface, install MySQL Workbench via sudo apt install mysql-workbench or sudo snap install mysql-workbench-community.
-For more details on advanced tuning and backups, refer to the official Ubuntu Server MySQL Documentation.
-Are you setting this up for local development or a remote production server? Let me know if you need help configuring firewall rules (UFW), remote access, or database backups.
+MySQL + PHP + phpMyAdmin for web development
+
+ Continue

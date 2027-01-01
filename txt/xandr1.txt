@@ -1,0 +1,60 @@
+If Bodhi Linux shows a maximum resolution of only 1024×768, even though your external monitor supports Full HD (1920×1080) or higher, the problem is usually one of these:
+
+- Incorrect or missing graphics driver.
+- Monitor's EDID information is not detected correctly.
+- HDMI/VGA adapter or cable limitation.
+- Display mode not detected by the X server.
+
+Let's troubleshoot it.
+
+Step 1: Check the monitor and graphics detection
+
+Open Terminal and run:
+
+bash
+
+xrandr
+
+Then:
+
+bash
+
+lspci | grep -Ei 'vga|3d|display'
+
+The first command shows available resolutions; the second identifies your graphics hardware.
+
+Step 2: Check whether 1920×1080 is supported
+
+Run:
+
+bash
+
+xrandr --query
+
+Look under your external monitor. If 1920×1080 is missing, we can try adding a display mode after checking your graphics driver and monitor connection.
+
+Step 3: Identify your graphics driver
+
+Run:
+
+bash
+
+sudo lshw -c video
+
+This helps determine whether Bodhi is using the correct graphics driver.
+
+Send me these details
+
+Please copy and paste the output of:
+
+bash
+
+xrandr
+
+And tell me:
+
+1. Is your external monitor connected through HDMI or VGA?
+2. What is your monitor's native resolution? 1920×1080 or something else?
+3. Which graphics card do you have: Intel, NVIDIA, or AMD?
+
+I can then guide you to enable 1920×1080 (or your monitor's actual maximum resolution), even if Bodhi currently shows only 1024×768.

@@ -1,27 +1,13 @@
-lue light filter without dimming
- 
-redshift -P -O 4000 -b 1.0
+Set lower brightness in Redshift using the -b flag (from 0.1 to 1.0) in the CLI—for example, 
+redshift -P -O 4200 -b 0.7—or by setting brightness in ~/.config/redshift.conf.
 
---------------------------------------------
-reduce brightness
+Quick CLI commands
 
-Great! Use these Redshift settings:
+• One-shot dim + warm tint: redshift -P -O 4200 -b 0.7 (-P resets existing gamma ramps first so old adjustments don't stack).
+• Day/night split: redshift -b 0.9:0.6 -t 5500:3400 (if you run Redshift in automatic/location mode).
+• Reset back to normal: r
 
-bash
-
-redshift -O 5000 -b 1.0:1.0 -g 1.0:1.0:1.0
-
-- 5000 = warm color temperature.
-- -b 1.0:1.0 = full brightness, no dimming.
-- -g 1.0:1.0:1.0 = normal gamma.
-
-To reduce blue light further, try 4500 or 4000 while keeping brightness at 1.0.
-
-Note: Redshift changes screen color temperature, not physical brightness.
-
-
---------------------------
-
+---
 Yes! 2000K is warmer and more reddish than 2500K.
 
 Try:

@@ -1,0 +1,96 @@
+Your Bodhi Linux is detecting DP-1 only at 1024×768, but your system has custom 1920×1080 modes available.
+
+Let's try setting DP-1 to Full HD.
+
+Step 1: Create a 1920×1080 mode
+
+Open Terminal and run:
+
+bash
+
+xrandr --newmode "1920x1080_60.00" 173.00 1920 2048 2248 2576 1080 1083 1088 1120 -hsync +vsync
+
+Step 2: Add the mode to DP-1
+
+bash
+
+xrandr --addmode DP-1 1920x1080_60.00
+
+Step 3: Apply resolution
+
+bash
+
+xrandr --output DP-1 --mode 1920x1080_60.00
+
+xrandr --output DP-1 --mode 1360x768
+
+Expected resultYour DP-1 display should switch to 1920×1080 at approximately 60 Hz.
+
+Important
+
+If the screen goes blank, wait for the display to revert or press Ctrl+Alt+F2 to access a terminal.
+
+One question: Is your monitor actually a Full HD (1920×1080) monitor, or does it support a higher resolution?
+
+The 0mm x 0mm reading suggests Bodhi Linux may not be correctly detecting your monitor's display information (EDID). We should fix that if the resolution doesn't work.
+
+
+----------
+
+
+
+To change DP-1 to 1360×768, open Terminal in Bodhi Linux and run:
+
+bash
+
+xrandr --output DP-1 --mode 1360x768
+ 
+If that mode is not available, first check supported resolutions:
+
+bash
+
+xrandr
+
+If 1360x768 appears under DP-1, run the first command again.
+
+Expected result: Your DP-1 monitor should switch to 1360×768.
+-----------------------------
+
+
+
+
+Your Bodhi Linux is detecting DP-1 only at 1024×768, but your system has custom 1920×1080 modes available.
+
+Let's try setting DP-1 to Full HD.
+
+Step 1: Create a 1920×1080 mode
+
+Open Terminal and run:
+
+bash
+
+xrandr --newmode "1360x768_60.00" 173.00 1920 2048 2248 2576 1080 1083 1088 1120 -hsync +vsync
+
+Step 2: Add the mode to DP-1
+
+bash
+
+xrandr --addmode DP-1 1360x768_60.00
+
+Step 3: Apply resolution
+
+bash
+
+xrandr --output DP-1 --mode 1360x768_60.00
+ 
+xrandr --output DP-1 --mode 1360x768
+
+Expected resultYour DP-1 display should switch to 1920×1080 at approximately 60 Hz.
+
+Important
+
+If the screen goes blank, wait for the display to revert or press Ctrl+Alt+F2 to access a terminal.
+
+One question: Is your monitor actually a Full HD (1920×1080) monitor, or does it support a higher resolution?
+
+The 0mm x 0mm reading suggests Bodhi Linux may not be correctly detecting your monitor's display information (EDID). We should fix that if the resolution doesn't work.

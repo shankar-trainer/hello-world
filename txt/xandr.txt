@@ -1,0 +1,38 @@
+You don't need to install xrandr separately in most Bodhi Linux installations. The package name is x11-xserver-utils, not xrand.
+
+Run:
+
+bash
+
+sudo apt update
+sudo apt install x11-xserver-utils
+
+Then check:
+
+bash
+
+xrandr
+
+If installed correctly, it will display your connected monitors and supported resolutions.
+
+To change your external monitor resolution:
+
+bash
+
+xrandr --output HDMI-1 --mode 1920x1080
+
+Replace HDMI-1 with your actual monitor name.
+
+If xrandr still isn't found, run:
+
+bash
+
+which xrandr
+
+and share the output of:
+
+bash
+
+xrandr
+
+I'll help you configure the higher resolution.
